@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b18">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="ChatZone — Play, connect and compete with gamers.">
 <meta name="google-site-verification" content="thwuLOKGo7ve6vIHnNjg53PzsqHfvgseK7f3u9uX7i4">
 <title>ChatZone — Nexus Gaming</title>
@@ -605,6 +610,29 @@ async function loadNews(){const out=$("newsItems");out.textContent="Loading head
 
 /* Initial unauthenticated view */
 page("welcome");
+
+// PWA installation support (HTTPS required; GitHub Pages provides HTTPS).
+(()=>{
+ let installPrompt=null;const wrap=document.getElementById('czInstallWrap'),btn=document.getElementById('czInstallButton');
+ if(!wrap||!btn)return;
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(!isStandalone)wrap.style.display='block';
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;wrap.style.display='block';btn.textContent='⬇ Install ChatZone';});
+ btn.addEventListener('click',async()=>{
+  if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;installPrompt=null;if(choice&&choice.outcome==='accepted'){wrap.style.display='none'}return;}
+  const ua=navigator.userAgent;
+  if(/iPhone|iPad|iPod/i.test(ua)){alert('To install ChatZone on iPhone: tap the Share button in Safari, then choose “Add to Home Screen”.');}
+  else if(/Android/i.test(ua)){alert('To install ChatZone: open this website in Chrome, tap the ⋮ menu, then choose “Install app” or “Add to Home screen”.');}
+  else{alert('Open ChatZone in Chrome or Edge and choose Install from the browser menu.');}
+ });
+ window.addEventListener('appinstalled',()=>{wrap.style.display='none';});
+ if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.warn('ChatZone offline setup:',err)));}
+})();
+
 </script>
+
+<div id="czInstallWrap" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:none;max-width:calc(100vw - 28px)">
+ <button id="czInstallButton" type="button" style="border:1px solid #b58aff;border-radius:999px;padding:12px 18px;background:linear-gradient(110deg,#9257ff,#5530b8);color:#fff;font-weight:850;box-shadow:0 8px 30px #0009">⬇ Install ChatZone</button>
+</div>
 </body>
 </html>
