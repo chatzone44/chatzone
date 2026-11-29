@@ -1,425 +1,289 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080611">
-<meta name="description" content="ChatZone 2.0 — Play, connect and compete with gamers.">
-<meta name="google-site-verification" content="thwuLOKGo7ve6vIHnNjg53PzsqHfvgseK7f3u9uX7i4">
-<title>ChatZone 2.0 — Neon Overdrive</title>
-
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="ChatZone — Play, connect and compete with gamers.">
+<title>ChatZone — Nexus Gaming</title>
 <style>
 :root{
- --bg:#080611;--panel:#120d20;--panel2:#1b1230;
- --line:#38234f;--text:#f8f3ff;--muted:#aa9bbd;
- --pink:#ff268f;--purple:#9d50ff;--cyan:#36eaff;
- --green:#4cf5a5;--danger:#ff496b;
+ --bg:#070914;--surface:#0c1020;--panel:#101629;--panel2:#151d32;--line:#222d48;
+ --text:#f4f6ff;--muted:#8792ad;--purple:#9257ff;--pink:#c45cff;--cyan:#35d9ed;
+ --green:#39dfa0;--red:#ff5d7a;--shadow:0 18px 55px #0008;
 }
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;color:var(--text);
- background:
- radial-gradient(ellipse at 10% 0%,#9c1c7740,transparent 38%),
- radial-gradient(ellipse at 90% 15%,#4c28a050,transparent 35%),
- radial-gradient(ellipse at 50% 100%,#123d6540,transparent 45%),
- var(--bg);
- font:15px Arial,sans-serif;
-}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% -10%,#46217c45,transparent 34%),radial-gradient(ellipse at 5% 70%,#163c6640,transparent 35%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
-button{
- border:0;border-radius:11px;padding:11px 15px;
- color:white;font-weight:700;cursor:pointer;
- background:linear-gradient(110deg,var(--pink),var(--purple));
- box-shadow:0 0 18px #9d50ff25;
- transition:.2s;
-}
-button:hover{filter:brightness(1.15);transform:translateY(-1px)}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{
- width:100%;padding:13px;margin:6px 0;
- border:1px solid var(--line);border-radius:11px;
- background:#090714;color:white;outline:none;
-}
-input:focus,textarea:focus,select:focus{
- border-color:var(--pink);box-shadow:0 0 0 3px #ff268f20;
-}
-textarea{resize:vertical;min-height:80px}
-label{display:block;color:var(--muted);font-size:12px;margin-top:10px}
-header{
- position:sticky;top:0;z-index:10;height:65px;
- display:flex;align-items:center;gap:12px;padding:0 16px;
- background:#090611ee;border-bottom:1px solid var(--line);
- backdrop-filter:blur(15px);
-}
-.logo{font-size:22px;font-weight:1000;letter-spacing:1px}
-.logo span{color:var(--pink);text-shadow:0 0 18px var(--pink)}
-.header-right{margin-left:auto}
-main{max-width:1050px;margin:auto;padding:18px 13px 105px}
+button{border:1px solid transparent;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,var(--purple),#6e49e8);color:white;font-weight:750;cursor:pointer;transition:.18s;box-shadow:0 7px 24px #7a4bdf26}
+button:hover{filter:brightness(1.13);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input,textarea,select{width:100%;padding:12px 13px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:#080d1b;color:var(--text);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9257ff22}
+textarea{min-height:86px;resize:vertical}
+label{display:block;margin-top:11px;color:var(--muted);font-size:12px;font-weight:650}
+a{color:#9ecbff}
 .hidden{display:none!important}
-.panel{
- padding:17px;margin-bottom:14px;border:1px solid #54306e;
- border-radius:17px;
- background:linear-gradient(145deg,#1a1129f5,#0e0a19f8);
- box-shadow:0 12px 35px #0007,0 0 20px #a044ff0c;
-}
-h2{font-size:19px;color:#f6c9ff;margin:0 0 13px}
-h3{font-size:15px;margin:14px 0 8px}
-.muted{font-size:13px;color:var(--muted);line-height:1.5}
-.notice{font-size:13px;color:#ffca8b;line-height:1.5}
-.good{color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}
-.tile{
- padding:14px;border:1px solid #422951;border-radius:13px;
- background:linear-gradient(145deg,#211431,#100b1b);
-}
-.tile strong{display:block;margin-bottom:8px}
-.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #30213c}
+.shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:236px;padding:22px 15px;background:#090d1af2;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 26px;font-size:20px;font-weight:950;letter-spacing:1px}
+.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--purple),#25184c);box-shadow:0 0 24px #9257ff66;font-size:22px}
+.brand span:last-child{color:#b77aff}
+.nav-label{font-size:10px;letter-spacing:1.7px;color:#64708c;font-weight:800;padding:10px 12px}
+.side-nav{display:grid;gap:5px}
+.side-nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#9aa5bf;box-shadow:none;border:1px solid transparent;padding:11px 12px;font-weight:650}
+.side-nav button .ico{width:22px;text-align:center;font-size:17px}
+.side-nav button.active,.side-nav button:hover{background:linear-gradient(100deg,#7844d638,#30204c55);border-color:#6747a65c;color:#fff;box-shadow:inset 3px 0 var(--purple),0 0 22px #9257ff0c}
+.sidebar-bottom{margin-top:auto;padding:14px 10px 5px;border-top:1px solid var(--line)}
+.level-line{display:flex;align-items:center;gap:10px}
+.mini-avatar,.avatar{display:grid;place-items:center;flex-shrink:0;border-radius:50%;font-weight:900;background:linear-gradient(135deg,var(--purple),var(--pink),var(--cyan));color:white;box-shadow:0 0 18px #9257ff55}
+.mini-avatar{width:38px;height:38px}
+.progress{height:6px;background:#202943;border-radius:20px;overflow:hidden;margin-top:9px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px}
+.main{margin-left:236px;padding:0 28px 45px;max-width:1800px}
+.topbar{height:76px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:15;background:#070914e8;backdrop-filter:blur(16px);border-bottom:1px solid #1b2540}
+.welcome-small{font-size:10px;color:var(--muted);letter-spacing:1px;font-weight:800}
+.top-name{font-size:20px;font-weight:850}
+.search-wrap{margin-left:auto;max-width:470px;flex:1;position:relative}
+.search-wrap input{margin:0;padding-left:39px;background:#0d1324}
+.search-icon{position:absolute;left:14px;top:11px;color:#71809e}
+.top-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{width:40px;height:40px;padding:0;background:#111a2d;border:1px solid var(--line);box-shadow:none;font-size:16px;position:relative}
+.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--pink);right:7px;top:7px}
+.top-profile{width:42px;height:42px;border:2px solid var(--purple);border-radius:50%;display:grid;place-items:center;background:#202744;font-weight:900}
+.content{padding:22px 0 70px}
+.page-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 17px}
+.page-head h1{font-size:25px;margin:0;letter-spacing:-.5px}
+.muted{color:var(--muted);font-size:12px;line-height:1.55}
+.panel{background:linear-gradient(145deg,#111a2c,#0c1222);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}
+.panel h2{font-size:15px;letter-spacing:.2px;margin:0 0 14px}
+.panel h3{font-size:13px;margin:15px 0 9px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.9fr);gap:16px}
+.hero-game{min-height:315px;position:relative;overflow:hidden;background:linear-gradient(90deg,#080b18 3%,#080b18d9 43%,#080b1840),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400') center/cover;border-color:#514078}
+.hero-copy{position:relative;z-index:1;max-width:430px;padding:17px 4px}
+.eyebrow{display:inline-block;color:#bba0ff;background:#7040c52b;border:1px solid #8b62d65c;border-radius:5px;padding:4px 8px;font-size:10px;font-weight:850;letter-spacing:1px}
+.hero-game h1{font-size:clamp(32px,5vw,55px);line-height:.98;margin:17px 0 9px;font-weight:1000;letter-spacing:-1.5px}
+.hero-game h1 span{display:block;color:#b56bff;text-shadow:0 0 24px #8e48e9}
+.hero-game p{max-width:330px;color:#c0c8dc}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.secondary{background:#141d31;border:1px solid #34415f;color:#dce3f8;box-shadow:none}
+.success{background:linear-gradient(110deg,#168c78,#2368a0)}
+.danger{background:linear-gradient(110deg,#c53b62,#7434a8)}
+.small{font-size:11px;padding:8px 10px;border-radius:8px}
+.tag{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid #57417b;border-radius:20px;color:#cdb7ff;background:#302047;font-size:10px;margin:2px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.stat-card{background:#0c1425;border:1px solid #202b46;border-radius:12px;padding:13px}
+.stat-num{font-size:24px;font-weight:900;color:#e5d5ff}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.feature-list{display:grid;gap:9px}
+.game-item{display:flex;gap:11px;align-items:center;padding:9px;background:#0b1323;border:1px solid #202b45;border-radius:11px}
+.game-thumb{width:78px;height:55px;flex-shrink:0;border-radius:8px;background:linear-gradient(135deg,#34205d,#123f58);display:grid;place-items:center;font-size:22px}
+.game-item strong{font-size:12px}
+.game-item .muted{font-size:10px}
+.game-item .progress{margin-top:6px}
+.lower-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+.activity-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.activity{background:#0b1425;border:1px solid #202b45;border-radius:11px;padding:13px 8px;text-align:center}
+.activity .symbol{font-size:25px;margin-bottom:8px}
+.activity strong{display:block;font-size:10px}
+.activity .muted{font-size:10px;margin-top:5px}
+.profile-card{display:flex;gap:13px;align-items:center}
+.avatar{width:66px;height:66px;font-size:25px}
+.profile-stats{display:flex;justify-content:space-between;gap:8px;margin-top:15px}
+.profile-stats strong{display:block;font-size:18px}
+.profile-stats span{font-size:10px;color:var(--muted)}
+.achievement-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.achievement{padding:12px 6px;border-radius:10px;text-align:center;background:#0b1425;border:1px solid #26304a}
+.achievement b{font-size:22px;display:block}
+.achievement span{font-size:9px;color:#bdc7dd}
+.section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:#0c1425;border:1px solid #25304a;border-radius:12px;padding:14px}
+.tile strong{display:block;margin-bottom:7px}
+.row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #202a41}
 .row:last-child{border:0}
 .grow{flex:1;min-width:0}
-.avatar{
- width:45px;height:45px;border-radius:50%;flex-shrink:0;
- display:grid;place-items:center;font-weight:900;font-size:19px;
- background:linear-gradient(135deg,var(--pink),var(--purple),var(--cyan));
- box-shadow:0 0 20px #a044ff55;
-}
+.avatar.small-avatar{width:39px;height:39px;font-size:16px}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
-.small{padding:8px 10px;font-size:12px}
-.secondary{background:#211a30;border:1px solid #67427b;box-shadow:none}
-.danger{background:linear-gradient(110deg,#bd285d,#64218c)}
-.success{background:linear-gradient(110deg,#138b72,#245ca3)}
-.hero{text-align:center;padding:25px 10px}
-.hero-mark{font-size:53px;color:var(--pink);text-shadow:0 0 30px var(--pink)}
-.hero h1{
- font-size:clamp(32px,8vw,65px);margin:10px 0;
- background:linear-gradient(90deg,#fff,var(--pink),var(--purple),var(--cyan));
- background-size:200%;background-clip:text;color:transparent;
- animation:shine 5s linear infinite;
-}
-@keyframes shine{to{background-position:200%}}
-.hero-image{
- height:170px;border-radius:14px;margin:15px 0;
- background:linear-gradient(#08061166,#08061166),
- url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200') center/cover;
- border:1px solid var(--purple);
-}
-.auth{max-width:460px;margin:20px auto}
-.auth button{width:100%;margin:5px 0;padding:13px}
-.auth h2{text-align:center;font-size:27px}
-.google{background:#20263b;border:1px solid #5b527c}
-.tabs{display:flex;gap:7px;overflow:auto;margin:13px 0}
-.tabs button{white-space:nowrap;background:#21172f;color:#c7b6dc;box-shadow:none}
-.tabs button.active{background:linear-gradient(110deg,var(--pink),var(--purple));color:white}
-.pill{
- display:inline-block;padding:5px 9px;margin:3px;
- border:1px solid #744181;border-radius:20px;
- background:#30163b;color:#ffc4ed;font-size:11px;
-}
-.status{font-size:12px;color:var(--green)}
-.stat{font-size:27px;font-weight:900;color:#ff8ec9}
-.messages{
- height:45vh;min-height:230px;overflow:auto;padding:10px;
- background:#080610;border:1px solid var(--line);border-radius:12px;
-}
-.bubble{
- max-width:84%;width:fit-content;padding:11px 13px;
- margin:8px 0;border:1px solid #543866;border-radius:14px;
- background:#251936;overflow-wrap:anywhere;white-space:pre-wrap;
-}
-.mine{margin-left:auto;background:linear-gradient(120deg,#7136a1,#a52c79)}
-.bubble small{display:block;color:#d5c5e7;font-size:10px;margin-top:5px}
-.send{display:flex;gap:7px}
-.send input{flex:1;min-width:0}
-.empty{text-align:center;color:var(--muted);padding:22px}
-.nav{
- position:fixed;bottom:0;left:0;right:0;z-index:12;
- display:flex;justify-content:space-around;
- background:#0b0713f5;border-top:1px solid var(--line);
- padding:8px 2px calc(8px + env(safe-area-inset-bottom));
- backdrop-filter:blur(15px);
-}
-.nav button{background:none;box-shadow:none;color:#a99ab8;font-size:11px;padding:7px}
-.nav button.active{color:#ff80c0}
-.nav span{display:block;font-size:19px;margin-bottom:3px}
-.cover{
- height:100px;border-radius:13px;margin-bottom:12px;
- background:linear-gradient(120deg,#692b9a,#172b62,#07586a);
-}
-a{color:#a9dfff}
-hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-@media(max-width:600px){
- main{padding:12px 10px 100px}
- .panel{padding:13px}
- .row{flex-wrap:wrap}
- .actions{margin-left:auto}
- .hero-image{height:130px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 15px}
+.tabs button{white-space:nowrap;background:#121a2c;color:#9ca9c4;box-shadow:none;border:1px solid var(--line)}
+.tabs button.active{background:#7448c6;color:#fff;border-color:#9b70f0}
+.messages{height:min(54vh,560px);min-height:250px;overflow:auto;padding:12px;background:#080d19;border:1px solid #26314c;border-radius:12px}
+.bubble{max-width:82%;width:fit-content;padding:10px 13px;margin:8px 0;border:1px solid #3a4260;border-radius:14px;background:#1b2740;overflow-wrap:anywhere;white-space:pre-wrap}
+.mine{margin-left:auto;background:linear-gradient(120deg,#6239a3,#843f91);border-color:#9b67d3}
+.bubble small{display:block;color:#d4c7e8;font-size:10px;margin-top:5px}
+.send{display:flex;gap:8px;margin-top:9px}.send input{flex:1;min-width:0}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.notice{font-size:12px;color:#ffc58a;line-height:1.5}
+.good{color:var(--green)}
+.auth-wrap{max-width:460px;margin:35px auto}
+.auth-wrap .panel{padding:25px}
+.auth-title{text-align:center;font-size:27px;margin:8px 0}
+.auth-wrap button{width:100%;margin:5px 0}
+.google{background:#1c2940;border:1px solid #394968;box-shadow:none}
+.hero-mark{text-align:center;font-size:44px;color:#b77aff;text-shadow:0 0 24px #9956ff}
+.cover{height:100px;border-radius:12px;margin-bottom:12px;background:linear-gradient(120deg,#6336a5,#172b62,#07586a)}
+.badge-online{color:var(--green);font-size:11px}
+.post{margin:10px 0}
+.bottom-nav{display:none}
+.toast{position:fixed;bottom:25px;right:25px;z-index:50;padding:12px 16px;background:#17233b;border:1px solid #55618a;border-radius:11px;box-shadow:var(--shadow);max-width:min(360px,90vw)}
+@media(max-width:1100px){.sidebar{width:205px}.main{margin-left:205px;padding:0 18px}.dashboard-grid{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{display:none}.main{margin:0;padding:0 12px 78px}.topbar{height:63px;gap:9px}.welcome-small{display:none}.top-name{font-size:16px}.search-wrap{max-width:none}.top-actions .icon-btn{display:none}.content{padding-top:15px}.hero-game{min-height:270px}.stats-grid{grid-template-columns:repeat(2,1fr)}.activity-grid{grid-template-columns:repeat(2,1fr)}.achievement-grid{grid-template-columns:repeat(5,minmax(48px,1fr));overflow:auto}.page-head h1{font-size:21px}.bottom-nav{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:25;justify-content:space-around;background:#090e1bf5;border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}.bottom-nav button{background:none;box-shadow:none;color:#8792ad;padding:4px 6px;font-size:10px;min-width:52px}.bottom-nav button span{display:block;font-size:18px;margin-bottom:2px}.bottom-nav button.active{color:#c49aff}.row{flex-wrap:wrap}.actions{margin-left:auto}.panel{padding:14px}.search-wrap input{font-size:12px}.profile-stats strong{font-size:15px}
 }
 </style>
 </head>
-
 <body>
-<header>
- <button id="back" class="secondary small hidden">← Back</button>
- <div class="logo">CHAT<span>ZONE</span></div>
- <div class="header-right">
-  <button id="quickGames" class="small secondary">🎮 Games</button>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">◈</div><div>CHAT<span>ZONE</span></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="side-nav">
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+  <button data-page="games"><span class="ico">🎮</span>Playground</button>
+  <button data-page="challenges"><span class="ico">⚡</span>Quests</button>
+  <button data-page="leaderboard"><span class="ico">🏆</span>Rankings</button>
+  <button data-page="friends"><span class="ico">♧</span>Friends</button>
+  <button data-page="community"><span class="ico">🌐</span>Community</button>
+  <button data-page="chats"><span class="ico">▣</span>Messages</button>
+  <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+ </nav>
+ <div class="sidebar-bottom">
+  <div class="level-line"><div class="mini-avatar" id="sideAvatar">G</div><div><strong id="sideNick">Guest Player</strong><div class="muted" id="sideLevel">Level 1 · Rookie</div></div></div>
+  <div class="progress"><span id="sideXpBar" style="width:12%"></span></div>
+  <div class="muted" style="margin-top:7px"><span id="sideXp">0</span> XP earned</div>
+ </div>
+</aside>
+<div class="main">
+<header class="topbar">
+ <div><div class="welcome-small">WELCOME TO THE ARENA</div><div class="top-name" id="topGreeting">ChatZone</div></div>
+ <div class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" placeholder="Search gamers, games, community..." aria-label="Search"></div>
+ <div class="top-actions">
+  <button class="icon-btn" id="quickGames" title="Games">🎮</button>
+  <button class="icon-btn" id="notificationBtn" title="Notifications">♢<i class="dot"></i></button>
+  <button class="top-profile" id="topAvatar" title="Profile">G</button>
  </div>
 </header>
-
-<main>
-<!-- WELCOME -->
+<main class="content">
+<!-- WELCOME / AUTH -->
 <section id="welcome">
- <div class="panel hero">
-  <div class="hero-mark">◈</div>
-  <h1>NEON OVERDRIVE</h1>
-  <p class="muted">PLAY. CONNECT. COMPETE.</p>
-  <div class="hero-image"></div>
-  <p class="muted">Enter a new world of gaming, friendships and competition.</p>
+ <div class="panel hero-game">
+  <div class="hero-copy"><span class="eyebrow">YOUR NEXT LEVEL STARTS HERE</span><h1>PLAY. <span>CONNECT.</span> CONQUER.</h1><p>Find your squad, build your reputation and make every match count.</p><div class="btn-row"><button id="heroJoin">ENTER THE NEXUS</button><button class="secondary" id="heroExplore">EXPLORE FEATURES</button></div></div>
  </div>
-
- <div class="panel auth">
-  <h2 id="authTitle">Welcome Back</h2>
-  <p class="muted" style="text-align:center">Your squad is waiting.</p>
-  <button id="google" class="google">🌐 Continue with Google</button>
-  <p class="muted" style="text-align:center">OR USE EMAIL</p>
-  <label>Email address</label>
-  <input id="email" type="email" autocomplete="email" placeholder="Your email">
-  <label>Password</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="Password">
-  <div id="confirmBox" class="hidden">
-   <label>Confirm password</label>
-   <input id="confirm" type="password" placeholder="Confirm password">
-  </div>
-  <button id="authAction">SIGN IN ♥</button>
-  <button id="forgot" class="secondary">Forgot password?</button>
-  <button id="switchAuth" class="secondary">Create an account</button>
-  <p id="authMsg" class="notice"></p>
-  <p class="muted">Never share your password with other players.</p>
- </div>
+ <div class="auth-wrap"><div class="panel">
+  <div class="hero-mark">◈</div><h2 class="auth-title" id="authTitle">Welcome Back</h2><p class="muted" style="text-align:center">Your squad is waiting.</p>
+  <button id="google" class="google">🌐 Continue with Google</button><p class="muted" style="text-align:center">OR USE EMAIL</p>
+  <label>Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+  <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+  <div id="confirmBox" class="hidden"><label>Confirm password</label><input id="confirm" type="password" placeholder="Confirm password"></div>
+  <button id="authAction">SIGN IN</button><button id="forgot" class="secondary">Forgot password?</button><button id="switchAuth" class="secondary">Create an account</button>
+  <p id="authMsg" class="notice"></p><p class="muted">Your account is protected by Firebase Authentication. Never share your password.</p>
+ </div></div>
 </section>
-
 <!-- PROFILE SETUP -->
 <section id="setup" class="panel hidden">
- <h2>⚡ Create your gamer identity</h2>
- <p class="muted">Choose your unique identity in ChatZone.</p>
+ <h2>⚡ Create your gamer identity</h2><p class="muted">Choose how the community will know you.</p>
  <label>Display name</label><input id="newNick" maxlength="20" placeholder="Your display name">
- <label>Unique username</label><input id="newUser" maxlength="20" placeholder="e.g. shadow_player">
+ <label>Unique username</label><input id="newUser" maxlength="20" placeholder="shadow_player">
  <label>Gamer tag</label><input id="newTag" maxlength="24" placeholder="Optional">
- <label>Gaming platform</label>
- <select id="newPlatform">
-  <option>Mobile</option><option>PC</option><option>PlayStation</option>
-  <option>Xbox</option><option>Nintendo</option><option>Multiple platforms</option>
- </select>
+ <label>Gaming platform</label><select id="newPlatform"><option>Mobile</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo</option><option>Multiple platforms</option></select>
  <label>Favourite games</label><input id="newGames" maxlength="150" placeholder="PUBG, Roblox, Minecraft...">
  <label>About me</label><textarea id="newBio" maxlength="160" placeholder="Introduce yourself..."></textarea>
- <button id="createProfile">CREATE MY PROFILE</button>
- <p id="setupMsg" class="notice"></p>
+ <button id="createProfile">CREATE MY PROFILE</button><p id="setupMsg" class="notice"></p>
 </section>
-
-<!-- MAIN APP -->
+<!-- APP -->
 <section id="app" class="hidden">
- <div class="panel">
-  <div class="row">
-   <div id="myAvatar" class="avatar">G</div>
-   <div class="grow">
-    <strong id="myNick">Gamer</strong>
-    <div id="myHandle" class="muted">@username</div>
-    <div id="myStatus" class="status">● Online</div>
+ <section id="dashboardPage" class="app-page">
+  <div class="page-head"><div><div class="welcome-small">PLAYER OVERVIEW</div><h1>Your Dashboard</h1><div class="muted">Your gaming universe, all in one place.</div></div><button class="small" id="dashboardPlay">＋ Find a squad</button></div>
+  <div class="dashboard-grid">
+   <div>
+    <div class="panel hero-game">
+     <div class="hero-copy"><span class="eyebrow">FEATURED GAME · COMMUNITY PICK</span><h1>NEXUS <span>FRONTIER</span></h1><p>Unite, fight and conquer. The frontier is calling.</p><div class="btn-row"><button id="launchGame">▶ LAUNCH GAME</button><button class="secondary" id="saveFeatured">☆ Save game</button></div></div>
+    </div>
+    <div class="stats-grid">
+     <div class="stat-card"><div class="stat-label">Player level</div><div class="stat-num" id="level">1</div></div>
+     <div class="stat-card"><div class="stat-label">Total XP</div><div class="stat-num" id="xp">0</div></div>
+     <div class="stat-card"><div class="stat-label">Friends</div><div class="stat-num" id="friendCount">0</div></div>
+     <div class="stat-card"><div class="stat-label">Messages</div><div class="stat-num" id="messageCount">0</div></div>
+    </div>
+    <div class="panel" style="margin-top:16px"><h2>⚡ RECENT ACTIVITIES</h2><div class="activity-grid">
+     <div class="activity"><div class="symbol">🎯</div><strong>SKILL BUILDER</strong><div class="muted">Keep improving</div></div>
+     <div class="activity"><div class="symbol">🛡️</div><strong>TEAM PLAYER</strong><div class="muted">Find your squad</div></div>
+     <div class="activity"><div class="symbol">💎</div><strong>XP HUNTER</strong><div class="muted">Earn rewards</div></div>
+     <div class="activity"><div class="symbol">🌌</div><strong>DAILY EXPLORER</strong><div class="muted">Visit the arena</div></div>
+    </div></div>
    </div>
-   <button id="settingsOpen" class="secondary small">⚙ Settings</button>
-  </div>
-  <div id="myTags"></div>
-  <div class="grid" style="margin-top:12px">
-   <div class="tile"><div class="muted">YOUR LEVEL</div><div id="level" class="stat">1</div></div>
-   <div class="tile"><div class="muted">YOUR XP</div><div id="xp" class="stat">0</div></div>
-  </div>
- </div>
-
- <div class="tabs">
-  <button class="active" data-tab="chats">💬 Chats</button>
-  <button data-tab="friends">👥 Friends</button>
-  <button data-tab="requests">📨 Requests</button>
-  <button data-tab="find">🔎 Find</button>
-  <button data-tab="games">🎮 Games</button>
-  <button data-tab="community">🌐 Community</button>
- </div>
-
- <section id="chats" class="panel tab">
-  <h2>💬 Your conversations</h2>
-  <div id="chatList" class="empty">Your conversations will appear here.</div>
- </section>
-
- <section id="friends" class="panel tab hidden">
-  <h2>👥 Your squad</h2>
-  <div id="friendList" class="empty">No friends yet.</div>
- </section>
-
- <section id="requests" class="panel tab hidden">
-  <h2>📨 Friend requests</h2>
-  <div id="requestList" class="empty">No requests.</div>
- </section>
-
- <section id="find" class="panel tab hidden">
-  <h2>🔎 Find gamers</h2>
-  <input id="searchName" placeholder="Enter exact username">
-  <button id="search">SEARCH</button>
-  <div id="searchOut"></div>
- </section>
-
- <section id="games" class="panel tab hidden">
-  <h2>🎮 Gaming command center</h2>
-  <div class="grid">
-   <div class="tile">
-    <strong>⚡ Gamer card</strong>
-    <div id="gamerCard" class="muted"></div>
-    <button id="shareProfile" class="secondary small">Share profile</button>
-   </div>
-   <div class="tile">
-    <strong>🔍 Find teammates</strong>
-    <input id="lfgGame" placeholder="Game name">
-    <input id="lfgMode" placeholder="Mode / platform">
-    <button id="postLfg">POST REQUEST</button>
-   </div>
-   <div class="tile">
-    <strong>🏆 Challenges</strong>
-    <input id="challengeTitle" placeholder="Challenge title">
-    <input id="challengeGame" placeholder="Game">
-    <button id="postChallenge">CREATE CHALLENGE</button>
-   </div>
-   <div class="tile">
-    <strong>🚪 Gaming rooms</strong>
-    <input id="roomName" placeholder="Room name">
-    <input id="roomGame" placeholder="Game">
-    <button id="createRoom">CREATE ROOM</button>
-   </div>
-   <div class="tile">
-    <strong>⭐ Daily XP</strong>
-    <p class="muted">Claim your daily participation reward.</p>
-    <button id="dailyReward">CLAIM +10 XP</button>
-    <div id="rewardMsg" class="muted"></div>
-   </div>
-   <div class="tile">
-    <strong>📰 Gaming news</strong>
-    <p class="muted">Gaming headlines from external publishers.</p>
-    <button id="openNews">OPEN NEWS</button>
+   <div>
+    <div class="panel"><h2>🎮 MY GAME COLLECTION</h2><div class="feature-list">
+     <div class="game-item"><div class="game-thumb">🌌</div><div class="grow"><strong>NEXUS FRONTIER</strong><div class="muted">Online co-op shooter</div><div class="progress"><span style="width:72%"></span></div></div></div>
+     <div class="game-item"><div class="game-thumb">🔥</div><div class="grow"><strong>SHADOW ORIGINS</strong><div class="muted">Stealth action</div><div class="progress"><span style="width:58%;background:linear-gradient(90deg,#e78b48,#ffbf64)"></span></div></div></div>
+     <div class="game-item"><div class="game-thumb">🚀</div><div class="grow"><strong>GALAXY RACERS</strong><div class="muted">Arcade racing</div><div class="progress"><span style="width:91%;background:linear-gradient(90deg,#16bca5,#4be5b2)"></span></div></div></div>
+     <div class="game-item"><div class="game-thumb">🪄</div><div class="grow"><strong>ARCANE REALM</strong><div class="muted">Magic adventure</div><div class="progress"><span style="width:63%"></span></div></div></div>
+    </div></div>
+    <div class="panel" style="margin-top:16px"><h2>👤 PLAYER PROFILE</h2><div class="profile-card"><div class="avatar" id="myAvatar">G</div><div class="grow"><strong id="myNick">Gamer</strong><div class="muted" id="myHandle">@username</div><div id="myStatus" class="badge-online">● Online</div></div><button id="settingsOpen" class="secondary small">Edit</button></div><div id="myTags"></div><div class="profile-stats"><div><strong id="profileXp">0</strong><span>XP</span></div><div><strong id="profileLevel">1</strong><span>LEVEL</span></div><div><strong id="profilePlatform">—</strong><span>PLATFORM</span></div></div><p class="muted" id="profileBio"></p></div>
    </div>
   </div>
-  <h3>Players looking for teammates</h3><div id="lfgList"></div>
-  <h3>Community challenges</h3><div id="challengeList"></div>
-  <h3>Gaming rooms</h3><div id="roomList"></div>
-  <h3>🏆 Leaderboard</h3><div id="leaderboard"></div>
+  <div class="lower-grid">
+   <div class="panel"><h2>🏅 RECENT ACHIEVEMENTS</h2><div class="achievement-grid"><div class="achievement"><b>⚡</b><span>QUICK START</span></div><div class="achievement"><b>🛡️</b><span>SURVIVOR</span></div><div class="achievement"><b>🎁</b><span>COLLECTOR</span></div><div class="achievement"><b>♟️</b><span>TACTICIAN</span></div><div class="achievement"><b>🔥</b><span>UNSTOPPABLE</span></div></div></div>
+   <div class="panel"><h2>🎁 DAILY REWARD</h2><p class="muted">Claim your daily participation reward and keep your streak alive.</p><button id="dailyReward">CLAIM +10 XP</button><div id="rewardMsg" class="muted" style="margin-top:8px"></div></div>
+  </div>
  </section>
-
- <section id="community" class="panel tab hidden">
-  <h2>🌐 Community arena</h2>
-  <div class="tile">
-   <strong>📣 Share an update</strong>
-   <textarea id="postText" maxlength="500" placeholder="Share a gaming tip or announcement..."></textarea>
-   <button id="publishPost">PUBLISH</button>
+ <section id="chatsPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">SQUAD COMMS</div><h1>Messages</h1><div class="muted">Keep in touch with your gaming friends.</div></div></div>
+  <div class="panel"><h2>💬 YOUR CONVERSATIONS</h2><div id="chatList" class="empty">Your conversations will appear here.</div></div>
+ </section>
+ <section id="friendsPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">YOUR NETWORK</div><h1>Friends & Community</h1><div class="muted">Find players, grow your squad and connect.</div></div></div>
+  <div class="tabs"><button class="active" data-tab="friends">Friends</button><button data-tab="requests">Requests</button><button data-tab="find">Find gamers</button></div>
+  <section id="friends" class="panel tab"><h2>👥 YOUR SQUAD</h2><div id="friendList" class="empty">No friends yet.</div></section>
+  <section id="requests" class="panel tab hidden"><h2>📨 FRIEND REQUESTS</h2><div id="requestList" class="empty">No requests.</div></section>
+  <section id="find" class="panel tab hidden"><h2>🔎 FIND GAMERS</h2><input id="searchName" placeholder="Enter exact username"><button id="search">SEARCH PLAYERS</button><div id="searchOut"></div></section>
+ </section>
+ <section id="gamesPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">PLAY TOGETHER</div><h1>Gaming Command Center</h1><div class="muted">Find teammates, create rooms and take on challenges.</div></div></div>
+  <div class="section-grid">
+   <div class="tile"><strong>🔍 Find teammates</strong><input id="lfgGame" placeholder="Game name"><input id="lfgMode" placeholder="Mode / platform"><button id="postLfg">POST REQUEST</button></div>
+   <div class="tile"><strong>🏆 Create a challenge</strong><input id="challengeTitle" placeholder="Challenge title"><input id="challengeGame" placeholder="Game"><button id="postChallenge">CREATE CHALLENGE</button></div>
+   <div class="tile"><strong>🚪 Create a gaming room</strong><input id="roomName" placeholder="Room name"><input id="roomGame" placeholder="Game"><button id="createRoom">CREATE ROOM</button></div>
+   <div class="tile"><strong>📰 Gaming news</strong><p class="muted">Fresh gaming headlines from external publishers.</p><button id="openNews" class="secondary">OPEN NEWS</button></div>
   </div>
-  <div class="tile" style="margin-top:12px">
-   <strong>📊 Create a poll</strong>
-   <input id="pollQuestion" maxlength="150" placeholder="Ask the community">
-   <input id="pollA" maxlength="60" placeholder="Option one">
-   <input id="pollB" maxlength="60" placeholder="Option two">
-   <button id="createPoll">CREATE POLL</button>
-  </div>
-  <h3>Community posts</h3><div id="postList"></div>
-  <h3>Community polls</h3><div id="pollList"></div>
+  <div class="lower-grid"><div class="panel"><h2>🧑‍🤝‍🧑 PLAYERS LOOKING FOR TEAMMATES</h2><div id="lfgList"></div></div><div class="panel"><h2>🚪 GAMING ROOMS</h2><div id="roomList"></div></div></div>
+  <div class="panel" style="margin-top:16px"><h2>⚔️ COMMUNITY CHALLENGES</h2><div id="challengeList"></div></div>
+ </section>
+ <section id="challengesPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">LEVEL UP</div><h1>Quests & Rewards</h1><div class="muted">Earn XP by showing up and taking part.</div></div></div>
+  <div class="section-grid"><div class="tile"><strong>🎁 Daily login reward</strong><p class="muted">Claim 10 XP once per day.</p><button id="dailyReward2">CLAIM +10 XP</button><div id="rewardMsg2" class="muted"></div></div><div class="tile"><strong>⚔️ Community challenges</strong><p class="muted">Create and discover challenges with other players.</p><button class="secondary" id="goGames">BROWSE CHALLENGES</button></div></div>
+ </section>
+ <section id="leaderboardPage" class="app-page hidden"><div class="page-head"><div><div class="welcome-small">TOP PLAYERS</div><h1>Global Rankings</h1><div class="muted">Players ranked by earned XP.</div></div></div><div class="panel"><h2>🏆 LEADERBOARD</h2><div id="leaderboard"></div></div></section>
+ <section id="communityPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">THE SOCIAL ARENA</div><h1>Community Feed</h1><div class="muted">Share updates and hear from the squad.</div></div></div>
+  <div class="panel"><h2>📣 SHARE AN UPDATE</h2><textarea id="postText" maxlength="500" placeholder="Share a gaming tip, win or announcement..."></textarea><button id="publishPost">PUBLISH UPDATE</button></div>
+  <div class="panel" style="margin-top:14px"><h2>📊 CREATE A POLL</h2><input id="pollQuestion" maxlength="150" placeholder="Ask the community"><div class="section-grid"><input id="pollA" maxlength="60" placeholder="Option one"><input id="pollB" maxlength="60" placeholder="Option two"></div><button id="createPoll">CREATE POLL</button></div>
+  <div class="lower-grid"><div class="panel"><h2>COMMUNITY POSTS</h2><div id="postList"></div></div><div class="panel"><h2>COMMUNITY POLLS</h2><div id="pollList"></div></div></div>
  </section>
 </section>
-
-<!-- CHAT -->
-<section id="chatPage" class="hidden">
- <div class="panel">
-  <h2 id="chatTitle">Chat</h2>
-  <div id="chatStatus" class="muted"></div>
-  <div id="chatMessages" class="messages"></div>
-  <div class="send">
-   <input id="chatInput" maxlength="2000" placeholder="Write a message...">
-   <button id="sendMessage">➤</button>
-  </div>
-  <p class="muted">Only accepted friends can access private conversations.</p>
-  <button id="blockFriend" class="danger small">Block user</button>
-  <button id="reportFriend" class="secondary small">Report user</button>
- </div>
-</section>
-
+<!-- CHAT DETAIL -->
+<section id="chatPage" class="hidden"><div class="page-head"><div><div class="welcome-small">PRIVATE CHANNEL</div><h1 id="chatTitle">Chat</h1><div id="chatStatus" class="muted"></div></div><button id="chatBack" class="secondary">← Back to messages</button></div>
+ <div class="panel"><div id="chatMessages" class="messages"></div><div class="send"><input id="chatInput" maxlength="2000" placeholder="Write a message..."><button id="sendMessage">➤</button></div><p class="muted">Only accepted friends can access private conversations.</p><button id="blockFriend" class="danger small">Block user</button> <button id="reportFriend" class="secondary small">Report user</button></div></section>
 <!-- SETTINGS -->
-<section id="settings" class="hidden">
- <div class="panel">
-  <h2>⚙ Account settings</h2>
-  <h3>Profile</h3>
-  <label>Display name</label><input id="editNick" maxlength="20">
-  <label>Username</label><input id="editUser" maxlength="20">
-  <label>Gamer tag</label><input id="editTag" maxlength="24">
-  <label>Bio</label><textarea id="editBio" maxlength="160"></textarea>
-  <label>Favourite games</label><input id="editGames" maxlength="150">
-  <label>Platform</label>
-  <select id="editPlatform">
-   <option>Mobile</option><option>PC</option><option>PlayStation</option>
-   <option>Xbox</option><option>Nintendo</option><option>Multiple platforms</option>
-  </select>
-  <button id="saveProfile">SAVE PROFILE</button>
-  <p id="settingsMsg" class="notice"></p>
-  <hr>
-  <h3>Appearance</h3>
-  <select id="theme">
-   <option value="purple">Neon purple</option>
-   <option value="cyan">Cyber cyan</option>
-   <option value="pink">Neon pink</option>
-   <option value="green">Matrix green</option>
-  </select>
-  <button id="saveTheme" class="secondary">APPLY THEME</button>
-  <hr>
-  <h3>Privacy</h3>
-  <label>Friend requests</label>
-  <select id="privacy">
-   <option value="everyone">Everyone</option>
-   <option value="nobody">Nobody</option>
-  </select>
-  <label>Online status</label>
-  <select id="presenceSetting">
-   <option value="online">Show online</option>
-   <option value="hidden">Hide online</option>
-  </select>
-  <button id="savePrivacy" class="secondary">SAVE PRIVACY</button>
-  <hr>
-  <button id="copyLink" class="secondary">COPY PROFILE LINK</button>
-  <button id="logout" class="danger">SIGN OUT</button>
- </div>
-</section>
-
-<!-- NEWS -->
-<section id="newsPage" class="panel hidden">
- <h2>📰 Gaming headlines</h2>
- <button id="refreshNews">REFRESH</button>
- <div id="newsItems"></div>
-</section>
+<section id="settings" class="hidden"><div class="page-head"><div><div class="welcome-small">ACCOUNT CONTROL</div><h1>Settings</h1></div></div><div class="panel">
+ <h2>PROFILE SETTINGS</h2><label>Display name</label><input id="editNick" maxlength="20"><label>Username</label><input id="editUser" maxlength="20"><label>Gamer tag</label><input id="editTag" maxlength="24"><label>Bio</label><textarea id="editBio" maxlength="160"></textarea><label>Favourite games</label><input id="editGames" maxlength="150"><label>Platform</label><select id="editPlatform"><option>Mobile</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo</option><option>Multiple platforms</option></select><button id="saveProfile">SAVE PROFILE</button><p id="settingsMsg" class="notice"></p>
+ <hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>APPEARANCE & PRIVACY</h2><label>Theme</label><select id="theme"><option value="purple">Neon purple</option><option value="cyan">Cyber cyan</option><option value="pink">Neon pink</option><option value="green">Matrix green</option></select><button id="saveTheme" class="secondary">APPLY THEME</button><label>Friend requests</label><select id="privacy"><option value="everyone">Everyone</option><option value="nobody">Nobody</option></select><label>Online status</label><select id="presenceSetting"><option value="online">Show online</option><option value="hidden">Hide online</option></select><button id="savePrivacy" class="secondary">SAVE PRIVACY</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><button id="copyLink" class="secondary">COPY PROFILE LINK</button> <button id="logout" class="danger">SIGN OUT</button>
+ </div></section>
+<section id="newsPage" class="panel hidden"><div class="page-head"><div><h1>Gaming headlines</h1><div class="muted">News links from external publishers.</div></div><button id="refreshNews" class="secondary">REFRESH</button></div><div id="newsItems"></div></section>
 </main>
-
-<nav id="nav" class="nav hidden">
- <button class="active" data-page="chats"><span>💬</span>Chats</button>
- <button data-page="friends"><span>👥</span>Friends</button>
- <button data-page="games"><span>🎮</span>Games</button>
- <button data-page="community"><span>🌐</span>Community</button>
- <button data-page="settings"><span>⚙</span>Settings</button>
+</div>
+<nav class="bottom-nav" id="mobileNav">
+ <button class="active" data-page="dashboard"><span>⌂</span>Home</button><button data-page="chats"><span>▣</span>Chats</button><button data-page="friends"><span>♧</span>Friends</button><button data-page="community"><span>🌐</span>Feed</button><button data-page="games"><span>🎮</span>Games</button><button data-page="settings"><span>⚙</span>Settings</button>
 </nav>
-
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import{
- getAuth,GoogleAuthProvider,signInWithRedirect,
- getRedirectResult,onAuthStateChanged,signOut,
- createUserWithEmailAndPassword,signInWithEmailAndPassword,
- sendPasswordResetEmail
-}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import{
- getDatabase,ref,get,set,update,remove,push,onValue,
- onDisconnect,serverTimestamp,runTransaction
-}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import{getAuth,GoogleAuthProvider,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import{getDatabase,ref,get,set,update,remove,push,onValue,onDisconnect,serverTimestamp,runTransaction}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-/* YOUR EXISTING FIREBASE PROJECT */
+/* Existing ChatZone Firebase project configuration */
 const firebaseConfig={
  apiKey:"AIzaSyBLjm_Fm3rf6xArbVQm8NsHeMZAQAtYho8",
  authDomain:"gamersnet-b9c7d.firebaseapp.com",
@@ -430,609 +294,150 @@ const firebaseConfig={
  appId:"1:706719567863:web:c45901a666cea84b5368f2",
  measurementId:"G-L3QQF7E0WZ"
 };
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
-const provider=new GoogleAuthProvider();
-const $=id=>document.getElementById(id);
-const path=(...p)=>ref(db,p.join("/"));
-
-let user=null,profile=null,friend=null,friendProfile=null;
-let currentChat=null,chatStop=null;
-let stops=[],mode="login",lastTab="chats",busy=false;
-
-const say=(id,s)=>$(id).textContent=s;
-const show=(id,v)=>$(id).classList.toggle("hidden",!v);
-const clean=s=>String(s??"").trim();
-const usernameOK=s=>/^[a-z0-9_]{3,20}$/.test(s);
-const chatId=(a,b)=>[a,b].sort().join("__");
-const escapeText=s=>String(s??"");
-const stopAll=()=>{
- if(chatStop)chatStop();
- chatStop=null;
- stops.forEach(f=>f());
- stops=[];
-};
-
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),provider=new GoogleAuthProvider();
+const $=id=>document.getElementById(id),path=(...p)=>ref(db,p.join("/"));
+let user=null,profile=null,friend=null,friendProfile=null,currentChat=null,chatStop=null;
+let stops=[],mode="login",lastPage="dashboard",busy=false,toastTimer;
+const clean=s=>String(s??"").trim(),usernameOK=s=>/^[a-z0-9_]{3,20}$/.test(s),chatId=(a,b)=>[a,b].sort().join("__");
+const say=(id,s)=>{if($(id))$(id).textContent=s},show=(id,v)=>$(id)?.classList.toggle("hidden",!v);
+const notify=s=>{const t=$("toast");t.textContent=s;show("toast",true);clearTimeout(toastTimer);toastTimer=setTimeout(()=>show("toast",false),3200)};
+const profilePath=uid=>path("profiles",uid),friendPath=(a,b)=>path("friendships",a,b),requestPath=(to,from)=>path("requests",to,from);
+const isBlocked=(a,b)=>get(path("blocks",a,b));
+function stopAll(){if(chatStop)chatStop();chatStop=null;stops.forEach(f=>f());stops=[]}
+function listen(p,fn){const stop=onValue(path(...p),fn,e=>console.error(e));stops.push(stop);return stop}
 function page(id){
  ["welcome","setup","app","chatPage","settings","newsPage"].forEach(x=>show(x,x===id));
- show("nav",["app","settings"].includes(id));
- show("back",!["welcome","setup"].includes(id));
+ const inApp=id==="app"||id==="chatPage"||id==="settings"||id==="newsPage";
+ show("mobileNav",inApp);
+ show("sidebar",inApp);
+ if(id==="app")showAppPage(lastPage);
 }
+function showAppPage(id){
+ const map={dashboard:"dashboardPage",chats:"chatsPage",friends:"friendsPage",games:"gamesPage",challenges:"challengesPage",leaderboard:"leaderboardPage",community:"communityPage"};
+ Object.values(map).forEach(x=>show(x,false));show(map[id]||map.dashboard,true);
+ lastPage=id;
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+}
+function go(id){page("app");showAppPage(id)}
 function tab(id){
- lastTab=id;
  document.querySelectorAll(".tab").forEach(x=>show(x.id,x.id===id));
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));
- page("app");
 }
-function back(){
- if(!$("chatPage").classList.contains("hidden")){page("app");tab(lastTab)}
- else if(!$("settings").classList.contains("hidden")){page("app");tab(lastTab)}
- else if(!$("newsPage").classList.contains("hidden")){page("app");tab("games")}
- else if(!$("app").classList.contains("hidden"))tab("chats");
-}
-$("back").onclick=back;
-$("quickGames").onclick=()=>tab("games");
+function back(){if(!$("chatPage").classList.contains("hidden"))page("app");else if(!$("settings").classList.contains("hidden"))page("app");else if(!$("newsPage").classList.contains("hidden"))go("games");else go("dashboard")}
+$("chatBack").onclick=()=>go("chats");
+$("quickGames").onclick=()=>go("games");
+$("heroJoin").onclick=()=>{$("email").focus();$("authMsg").textContent="Sign in or create an account to enter the arena."};
+$("heroExplore").onclick=()=>document.querySelector("#welcome .auth-wrap").scrollIntoView({behavior:"smooth"});
+$("launchGame").onclick=()=>notify("Game launcher is a showcase button. Connect a game URL to launch a real game.");
+$("saveFeatured").onclick=()=>notify("Featured game saved to your local session.");
+$("dashboardPlay").onclick=()=>go("games");
+$("goGames").onclick=()=>go("games");
+$("notificationBtn").onclick=()=>notify("Your latest friend requests and messages are shown in their respective sections.");
+$("topAvatar").onclick=()=>openSettings();
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.page;if(id==="settings")openSettings();else go(id)}));
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+$("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){go("friends");tab("find");$("searchName").value=clean(e.target.value).replace(/^@/,"");searchUser()}});
 
-function makeRow(parent,title,sub,buttons=[]){
- const d=document.createElement("div");d.className="row";
- const av=document.createElement("div");av.className="avatar";
- av.textContent=(title||"?")[0].toUpperCase();
- const info=document.createElement("div");info.className="grow";
- const strong=document.createElement("strong");strong.textContent=title;
- const small=document.createElement("div");small.className="muted";small.textContent=sub||"";
- info.append(strong,small);d.append(av,info);
- const acts=document.createElement("div");acts.className="actions";
- buttons.forEach(([label,fn,cls])=>{
-  const b=document.createElement("button");b.textContent=label;
-  b.className="small "+(cls||"");b.onclick=fn;acts.append(b);
- });
- d.append(acts);parent.append(d);
-}
-function addText(parent,text,cls="muted"){
- const p=document.createElement("p");p.className=cls;p.textContent=text;parent.append(p);
-}
-function listen(p,fn){
- const stop=onValue(path(...p),fn,e=>console.error(e));
- stops.push(stop);
-}
-function notify(s){alert(s)}
-function profilePath(uid){return path("profiles",uid)}
-function friendPath(a,b){return path("friendships",a,b)}
-function requestPath(to,from){return path("requests",to,from)}
-function isBlocked(a,b){return get(path("blocks",a,b))}
-
-$("google").onclick=async()=>{
- try{await signInWithRedirect(auth,provider)}
- catch(e){say("authMsg",e.message)}
-};
-$("switchAuth").onclick=()=>{
- mode=mode==="login"?"register":"login";
- say("authTitle",mode==="login"?"Welcome Back":"Create Your Account");
- $("authAction").textContent=mode==="login"?"SIGN IN ♥":"CREATE ACCOUNT ♥";
- $("switchAuth").textContent=mode==="login"?"Create an account":"Already have an account? Sign in";
- show("confirmBox",mode==="register");
- $("forgot").classList.toggle("hidden",mode==="register");
- $("password").autocomplete=mode==="register"?"new-password":"current-password";
-};
+$("google").onclick=async()=>{try{await signInWithRedirect(auth,provider)}catch(e){say("authMsg",e.message)}};
+$("switchAuth").onclick=()=>{mode=mode==="login"?"register":"login";say("authTitle",mode==="login"?"Welcome Back":"Create Your Account");$("authAction").textContent=mode==="login"?"SIGN IN":"CREATE ACCOUNT";$("switchAuth").textContent=mode==="login"?"Create an account":"Already have an account? Sign in";show("confirmBox",mode==="register");$("forgot").classList.toggle("hidden",mode==="register");$("password").autocomplete=mode==="register"?"new-password":"current-password"};
 $("authAction").onclick=async()=>{
- if(busy)return;
- const email=clean($("email").value),pw=$("password").value;
+ if(busy)return;const email=clean($("email").value),pw=$("password").value;
  if(!email||pw.length<6)return say("authMsg","Enter a valid email and a password of at least 6 characters.");
  if(mode==="register"&&pw!==$("confirm").value)return say("authMsg","Passwords do not match.");
- busy=true;
- try{
-  if(mode==="register")await createUserWithEmailAndPassword(auth,email,pw);
-  else await signInWithEmailAndPassword(auth,email,pw);
- }catch(e){say("authMsg",e.message)}
- finally{busy=false}
+ busy=true;try{if(mode==="register")await createUserWithEmailAndPassword(auth,email,pw);else await signInWithEmailAndPassword(auth,email,pw)}catch(e){say("authMsg",friendlyError(e))}finally{busy=false}
 };
-$("forgot").onclick=async()=>{
- try{
-  const email=clean($("email").value);
-  if(!email)return say("authMsg","Enter your email first.");
-  await sendPasswordResetEmail(auth,email);
-  say("authMsg","Password reset email sent. Check your inbox.");
- }catch(e){say("authMsg",e.message)}
-};
-getRedirectResult(auth).catch(e=>say("authMsg",e.message));
-
+$("forgot").onclick=async()=>{try{const email=clean($("email").value);if(!email)return say("authMsg","Enter your email first.");await sendPasswordResetEmail(auth,email);say("authMsg","Password reset email sent. Check your inbox.")}catch(e){say("authMsg",friendlyError(e))}};
+function friendlyError(e){const map={"auth/email-already-in-use":"That email already has an account.","auth/invalid-email":"Enter a valid email address.","auth/invalid-credential":"Email or password is incorrect.","auth/weak-password":"Choose a stronger password.","auth/popup-closed-by-user":"Sign-in was cancelled.","auth/unauthorized-domain":"Add this website domain to Firebase Authentication → Settings → Authorized domains."};return map[e.code]||e.message||"Something went wrong."}
+getRedirectResult(auth).catch(e=>say("authMsg",friendlyError(e)));
 onAuthStateChanged(auth,async u=>{
  stopAll();user=u;profile=null;
  if(!u){page("welcome");return}
- try{
-  const s=await get(profilePath(u.uid));
-  if(s.exists()){profile=s.val();await start()}
-  else{
-   page("setup");
-   $("newNick").value=u.displayName||"";
-  }
- }catch(e){page("welcome");say("authMsg","Could not load profile: "+e.message)}
+ try{const s=await get(profilePath(u.uid));if(s.exists()){profile=s.val();await start()}else{page("setup");$("newNick").value=u.displayName||""}}
+ catch(e){page("welcome");say("authMsg","Could not load profile: "+e.message)}
 });
-
 $("createProfile").onclick=async()=>{
- if(busy)return;
- const nickname=clean($("newNick").value);
- const username=clean($("newUser").value).toLowerCase();
- if(nickname.length<2||nickname.length>20||!usernameOK(username))
-  return say("setupMsg","Display name must be 2–20 characters. Username must be 3–20 letters, numbers or underscores.");
- busy=true;
- try{
+ if(busy)return;const nickname=clean($("newNick").value),username=clean($("newUser").value).toLowerCase();
+ if(nickname.length<2||nickname.length>20||!usernameOK(username))return say("setupMsg","Display name must be 2–20 characters. Username must be 3–20 letters, numbers or underscores.");
+ busy=true;try{
   const claim=await runTransaction(path("usernames",username),old=>old===null?user.uid:old);
-  if(!claim.committed||claim.snapshot.val()!==user.uid)
-   return say("setupMsg","That username is already taken.");
-  profile={
-   nickname,username,
-   gamerTag:clean($("newTag").value),
-   platform:$("newPlatform").value,
-   games:clean($("newGames").value),
-   bio:clean($("newBio").value),
-   points:0,createdAt:Date.now(),
-   theme:"purple",privacy:"everyone",presenceVisible:true
-  };
-  await set(profilePath(user.uid),profile);
-  await start();
- }catch(e){say("setupMsg","Could not create profile: "+e.message)}
- finally{busy=false}
+  if(!claim.committed||claim.snapshot.val()!==user.uid)return say("setupMsg","That username is already taken.");
+  profile={nickname,username,gamerTag:clean($("newTag").value),platform:$("newPlatform").value,games:clean($("newGames").value),bio:clean($("newBio").value),points:0,createdAt:Date.now(),theme:"purple",privacy:"everyone",presenceVisible:true};
+  await set(profilePath(user.uid),profile);await start();
+ }catch(e){say("setupMsg","Could not create profile: "+friendlyError(e))}finally{busy=false}
 };
-
 async function start(){
- page("app");
- const themes={
-  purple:["#9d50ff","#36eaff","#ff268f"],
-  cyan:["#16bed1","#62efff","#267dff"],
-  pink:["#ff268f","#b66aff","#ff7cbd"],
-  green:["#35bd78","#b5f36b","#23a78c"]
- };
- applyTheme(profile.theme||"purple");
- $("myNick").textContent=profile.nickname;
- $("myHandle").textContent="@"+profile.username;
- $("myAvatar").textContent=(profile.nickname||"G")[0].toUpperCase();
- $("myTags").replaceChildren();
- [profile.platform,profile.gamerTag||"Gamer"].forEach(t=>{
-  const span=document.createElement("span");span.className="pill";span.textContent=t;$("myTags").append(span);
- });
- $("gamerCard").textContent=`${profile.gamerTag||profile.nickname} · ${profile.platform} · ${profile.games||"No games added"}`;
- updateXP();
- await setPresence();
- loadFriends();loadRequests();loadChats();loadCommunity();loadGames();
- const shared=new URLSearchParams(location.search).get("user");
- if(shared){tab("find");$("searchName").value=shared;searchUser()}
+ page("app");applyTheme(profile.theme||"purple");
+ $("myNick").textContent=profile.nickname||"Gamer";$("myHandle").textContent="@"+(profile.username||"");
+ $("myAvatar").textContent=$("sideAvatar").textContent=$("topAvatar").textContent=(profile.nickname||"G")[0].toUpperCase();
+ $("sideNick").textContent=profile.nickname||"Gamer";$("topGreeting").textContent="Welcome back, "+(profile.nickname||"Gamer");
+ $("myTags").replaceChildren();[profile.platform,profile.gamerTag||"Gamer"].forEach(t=>{const span=document.createElement("span");span.className="tag";span.textContent=t;$("myTags").append(span)});
+ $("profileBio").textContent=profile.bio||"Ready for the next match."; $("profilePlatform").textContent=profile.platform||"—";
+ updateXP();await setPresence();loadFriends();loadRequests();loadChats();loadCommunity();loadGames();
+ const shared=new URLSearchParams(location.search).get("user");if(shared){go("friends");tab("find");$("searchName").value=shared;searchUser()}
 }
-function applyTheme(v){
- const colors={
-  purple:["#9d50ff","#36eaff","#ff268f"],
-  cyan:["#16bed1","#62efff","#267dff"],
-  pink:["#ff268f","#b66aff","#ff7cbd"],
-  green:["#35bd78","#b5f36b","#23a78c"]
- };
- const c=colors[v]||colors.purple;
- document.documentElement.style.setProperty("--purple",c[0]);
- document.documentElement.style.setProperty("--cyan",c[1]);
- document.documentElement.style.setProperty("--pink",c[2]);
-}
-function updateXP(){
- const xp=profile.points||0;
- $("xp").textContent=xp;
- $("level").textContent=Math.floor(xp/100)+1;
-}
-async function setPresence(){
- const p=path("presence",user.uid);
- await onDisconnect(p).set({state:"offline",lastChanged:serverTimestamp()});
- await set(p,{state:profile.presenceVisible===false?"hidden":"online",lastChanged:serverTimestamp()});
-}
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{
- if(b.dataset.page==="settings")openSettings();
- else tab(b.dataset.page);
- document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x===b));
-});
+function applyTheme(v){const colors={purple:["#9257ff","#35d9ed","#c45cff"],cyan:["#16bed1","#62efff","#267dff"],pink:["#ff268f","#b66aff","#ff7cbd"],green:["#35bd78","#b5f36b","#23a78c"]};const c=colors[v]||colors.purple;document.documentElement.style.setProperty("--purple",c[0]);document.documentElement.style.setProperty("--cyan",c[1]);document.documentElement.style.setProperty("--pink",c[2])}
+function updateXP(){const xp=profile.points||0,level=Math.floor(xp/100)+1;["xp","profileXp","sideXp"].forEach(id=>say(id,xp));["level","profileLevel"].forEach(id=>say(id,level));say("sideLevel","Level "+level+" · "+(level>=20?"Legend":level>=10?"Elite":level>=5?"Veteran":"Rookie"));$("sideXpBar").style.width=(xp%100)+"%"}
+async function setPresence(){const p=path("presence",user.uid);await onDisconnect(p).set({state:"offline",lastChanged:serverTimestamp()});await set(p,{state:profile.presenceVisible===false?"hidden":"online",lastChanged:serverTimestamp()})}
+function openSettings(){$("editNick").value=profile.nickname||"";$("editUser").value=profile.username||"";$("editTag").value=profile.gamerTag||"";$("editBio").value=profile.bio||"";$("editGames").value=profile.games||"";$("editPlatform").value=profile.platform||"Mobile";$("theme").value=profile.theme||"purple";$("privacy").value=profile.privacy||"everyone";$("presenceSetting").value=profile.presenceVisible===false?"hidden":"online";page("settings")}
 $("settingsOpen").onclick=openSettings;
-
-function openSettings(){
- $("editNick").value=profile.nickname||"";
- $("editUser").value=profile.username||"";
- $("editTag").value=profile.gamerTag||"";
- $("editBio").value=profile.bio||"";
- $("editGames").value=profile.games||"";
- $("editPlatform").value=profile.platform||"Mobile";
- $("theme").value=profile.theme||"purple";
- $("privacy").value=profile.privacy||"everyone";
- $("presenceSetting").value=profile.presenceVisible===false?"hidden":"online";
- page("settings");
-}
 $("saveProfile").onclick=async()=>{
- const nick=clean($("editNick").value);
- const name=clean($("editUser").value).toLowerCase();
- if(nick.length<2||nick.length>20||!usernameOK(name))
-  return say("settingsMsg","Check your display name and username.");
- try{
-  const claim=await runTransaction(path("usernames",name),old=>old===null||old===user.uid?user.uid:old);
-  if(!claim.committed||claim.snapshot.val()!==user.uid)
-   return say("settingsMsg","That username is taken.");
-  const old=profile.username;
-  profile={...profile,nickname:nick,username:name,
-   gamerTag:clean($("editTag").value),
-   bio:clean($("editBio").value),
-   games:clean($("editGames").value),
-   platform:$("editPlatform").value};
-  await set(profilePath(user.uid),profile);
-  if(old!==name)await remove(path("usernames",old));
-  $("myNick").textContent=nick;$("myHandle").textContent="@"+name;
-  $("gamerCard").textContent=`${profile.gamerTag||nick} · ${profile.platform} · ${profile.games}`;
-  say("settingsMsg","Profile updated.");
- }catch(e){say("settingsMsg",e.message)}
+ const nick=clean($("editNick").value),name=clean($("editUser").value).toLowerCase();if(nick.length<2||nick.length>20||!usernameOK(name))return say("settingsMsg","Check your display name and username.");
+ try{const claim=await runTransaction(path("usernames",name),old=>old===null||old===user.uid?user.uid:old);if(!claim.committed||claim.snapshot.val()!==user.uid)return say("settingsMsg","That username is taken.");
+ const old=profile.username;profile={...profile,nickname:nick,username:name,gamerTag:clean($("editTag").value),bio:clean($("editBio").value),games:clean($("editGames").value),platform:$("editPlatform").value};await set(profilePath(user.uid),profile);if(old!==name)await remove(path("usernames",old));
+ $("myNick").textContent=$("sideNick").textContent=nick;$("topGreeting").textContent="Welcome back, "+nick;$("myHandle").textContent="@"+name;$("gamerCard")&&($("gamerCard").textContent=`${profile.gamerTag||nick} · ${profile.platform} · ${profile.games}`);$("profileBio").textContent=profile.bio||"Ready for the next match.";$("profilePlatform").textContent=profile.platform;$("myAvatar").textContent=$("sideAvatar").textContent=$("topAvatar").textContent=nick[0].toUpperCase();say("settingsMsg","Profile updated.")
+ }catch(e){say("settingsMsg",friendlyError(e))}
 };
-$("saveTheme").onclick=async()=>{
- profile.theme=$("theme").value;
- applyTheme(profile.theme);
- try{await set(profilePath(user.uid),profile);say("settingsMsg","Theme applied.")}
- catch(e){say("settingsMsg",e.message)}
-};
-$("savePrivacy").onclick=async()=>{
- profile.privacy=$("privacy").value;
- profile.presenceVisible=$("presenceSetting").value==="online";
- try{
-  await set(profilePath(user.uid),profile);
-  await setPresence();
-  say("settingsMsg","Privacy settings saved.");
- }catch(e){say("settingsMsg",e.message)}
-};
-$("copyLink").onclick=async()=>{
- const link=location.origin+location.pathname+"?user="+encodeURIComponent(profile.username);
- try{await navigator.clipboard.writeText(link);say("settingsMsg","Profile link copied!")}
- catch{say("settingsMsg",link)}
-};
-$("shareProfile").onclick=$("copyLink").onclick;
-$("logout").onclick=async()=>{
- try{
-  await set(path("presence",user.uid),{state:"offline",lastChanged:serverTimestamp()});
-  await signOut(auth);
- }catch(e){notify(e.message)}
-};
+$("saveTheme").onclick=async()=>{profile.theme=$("theme").value;applyTheme(profile.theme);try{await set(profilePath(user.uid),profile);say("settingsMsg","Theme applied.")}catch(e){say("settingsMsg",friendlyError(e))}};
+$("savePrivacy").onclick=async()=>{profile.privacy=$("privacy").value;profile.presenceVisible=$("presenceSetting").value==="online";try{await set(profilePath(user.uid),profile);await setPresence();say("settingsMsg","Privacy settings saved.")}catch(e){say("settingsMsg",friendlyError(e))}};
+$("copyLink").onclick=async()=>{const link=location.origin+location.pathname+"?user="+encodeURIComponent(profile.username);try{await navigator.clipboard.writeText(link);say("settingsMsg","Profile link copied!")}catch{say("settingsMsg",link)}};
+$("logout").onclick=async()=>{try{await set(path("presence",user.uid),{state:"offline",lastChanged:serverTimestamp()});await signOut(auth)}catch(e){notify(e.message)}};
 
+/* Safe DOM helpers */
+function makeRow(parent,title,sub,buttons=[]){const d=document.createElement("div");d.className="row";const av=document.createElement("div");av.className="avatar small-avatar";av.textContent=(title||"?")[0].toUpperCase();const info=document.createElement("div");info.className="grow";const strong=document.createElement("strong");strong.textContent=title||"Player";const small=document.createElement("div");small.className="muted";small.textContent=sub||"";info.append(strong,small);d.append(av,info);const acts=document.createElement("div");acts.className="actions";buttons.forEach(([label,fn,cls])=>{const b=document.createElement("button");b.textContent=label;b.className="small "+(cls||"");b.onclick=fn;acts.append(b)});d.append(acts);parent.append(d)}
+function addText(parent,text,cls="muted"){const p=document.createElement("p");p.className=cls;p.textContent=text;parent.append(p)}
 /* FRIEND SEARCH */
 $("search").onclick=searchUser;
-async function searchUser(){
- const name=clean($("searchName").value).toLowerCase(),out=$("searchOut");
- out.replaceChildren();out.textContent="Searching...";
- if(!usernameOK(name)){out.textContent="Enter a valid username.";return}
- try{
-  const index=await get(path("usernames",name));
-  if(!index.exists()){out.textContent="No gamer found.";return}
-  const uid=index.val();
-  if(uid===user.uid){out.textContent="That's your own profile.";return}
-  if((await isBlocked(user.uid,uid)).exists()||(await isBlocked(uid,user.uid)).exists()){
-   out.textContent="This profile is unavailable.";return;
-  }
-  const ps=await get(profilePath(uid));
-  if(!ps.exists()){out.textContent="Profile unavailable.";return}
-  const p=ps.val();
-  const f=await get(friendPath(user.uid,uid));
-  const incoming=await get(requestPath(user.uid,uid));
-  const outgoing=await get(requestPath(uid,user.uid));
-  let buttons=[];
-  if(f.exists())buttons.push(["Message",()=>openChat(uid,p)]);
-  else if(incoming.exists())buttons.push(["View request",()=>tab("requests")]);
-  else if(outgoing.exists())buttons.push(["Request sent",()=>{},"secondary"]);
-  else if(p.privacy!=="nobody")buttons.push(["Add friend",()=>sendRequest(uid),"success"]);
-  makeRow(out,p.nickname,`@${p.username} · ${p.platform} · ${p.games||"Gamer"}`,buttons);
- }catch(e){out.textContent="Search failed: "+e.message}
-}
-async function sendRequest(to){
- try{
-  const blocked=await get(path("blocks",to,user.uid));
-  const mine=await get(path("blocks",user.uid,to));
-  if(blocked.exists()||mine.exists())return notify("This user is unavailable.");
-  const target=await get(profilePath(to));
-  if(!target.exists()||target.val().privacy==="nobody")return notify("This user is not accepting requests.");
-  const existing=await get(friendPath(user.uid,to));
-  if(existing.exists())return notify("You are already friends.");
-  await set(requestPath(to,user.uid),{from:user.uid,to,createdAt:Date.now()});
-  notify("Friend request sent!");
-  searchUser();
- }catch(e){notify("Request failed: "+e.message)}
-}
-
-/* REQUESTS */
-function loadRequests(){
- listen(["requests",user.uid],async s=>{
-  const out=$("requestList");out.replaceChildren();
-  if(!s.exists()){out.textContent="No new requests.";return}
-  for(const [sender,request] of Object.entries(s.val())){
-   const p=(await get(profilePath(sender))).val();
-   if(p)makeRow(out,p.nickname,"@"+p.username,[
-    ["Accept",()=>acceptFriend(sender),"success"],
-    ["Reject",()=>remove(requestPath(user.uid,sender)),"danger"]
-   ]);
-  }
- });
-}
-async function acceptFriend(sender){
- try{
-  const req=await get(requestPath(user.uid,sender));
-  if(!req.exists()||req.val().to!==user.uid)return notify("Request no longer exists.");
-  const record={createdAt:Date.now(),members:{[user.uid]:true,[sender]:true}};
-  await set(friendPath(user.uid,sender),record);
-  await set(friendPath(sender,user.uid),record);
-  await remove(requestPath(user.uid,sender));
-  notify("Friend added!");
- }catch(e){notify(e.message)}
-}
-function loadFriends(){
- listen(["friendships",user.uid],async s=>{
-  const out=$("friendList");out.replaceChildren();
-  if(!s.exists()){out.textContent="No friends yet.";return}
-  for(const [uid] of Object.entries(s.val())){
-   const p=(await get(profilePath(uid))).val();
-   if(!p)continue;
-   const presence=await get(path("presence",uid));
-   const online=presence.val()?.state==="online"?"● Online":"Offline";
-   makeRow(out,p.nickname,"@"+p.username+" · "+online,[
-    ["Message",()=>openChat(uid,p)],
-    ["Remove",()=>removeFriend(uid),"danger"]
-   ]);
-  }
- });
-}
-async function removeFriend(uid){
- if(!confirm("Remove this friend?"))return;
- try{
-  await remove(friendPath(user.uid,uid));
-  await remove(friendPath(uid,user.uid));
- }catch(e){notify(e.message)}
-}
-
+async function searchUser(){const name=clean($("searchName").value).toLowerCase(),out=$("searchOut");out.replaceChildren();out.textContent="Searching...";if(!usernameOK(name)){out.textContent="Enter a valid username.";return}
+ try{const index=await get(path("usernames",name));if(!index.exists()){out.textContent="No gamer found.";return}const uid=index.val();if(uid===user.uid){out.textContent="That's your own profile.";return}
+ if((await isBlocked(user.uid,uid)).exists()||(await isBlocked(uid,user.uid)).exists()){out.textContent="This profile is unavailable.";return}
+ const ps=await get(profilePath(uid));if(!ps.exists()){out.textContent="Profile unavailable.";return}const p=ps.val(),f=await get(friendPath(user.uid,uid)),incoming=await get(requestPath(user.uid,uid)),outgoing=await get(requestPath(uid,user.uid));let buttons=[];
+ if(f.exists())buttons.push(["Message",()=>openChat(uid,p)]);else if(incoming.exists())buttons.push(["View request",()=>{go("friends");tab("requests")}]);else if(outgoing.exists())buttons.push(["Request sent",()=>{},"secondary"]);else if(p.privacy!=="nobody")buttons.push(["Add friend",()=>sendRequest(uid),"success"]);
+ makeRow(out,p.nickname,`@${p.username} · ${p.platform} · ${p.games||"Gamer"}`,buttons)
+ }catch(e){out.textContent="Search failed: "+friendlyError(e)}}
+async function sendRequest(to){try{const blocked=await get(path("blocks",to,user.uid)),mine=await get(path("blocks",user.uid,to));if(blocked.exists()||mine.exists())return notify("This user is unavailable.");const target=await get(profilePath(to));if(!target.exists()||target.val().privacy==="nobody")return notify("This user is not accepting requests.");if((await get(friendPath(user.uid,to))).exists())return notify("You are already friends.");await set(requestPath(to,user.uid),{from:user.uid,to,createdAt:Date.now()});notify("Friend request sent!");searchUser()}catch(e){notify("Request failed: "+friendlyError(e))}}
+/* FRIEND REQUESTS */
+function loadRequests(){listen(["requests",user.uid],async s=>{const out=$("requestList");out.replaceChildren();if(!s.exists()){out.textContent="No new requests.";return}for(const [sender] of Object.entries(s.val())){const ps=await get(profilePath(sender)),p=ps.val();if(p)makeRow(out,p.nickname,"@"+p.username,[["Accept",()=>acceptFriend(sender),"success"],["Reject",()=>remove(requestPath(user.uid,sender)),"danger"]])}})}
+async function acceptFriend(sender){try{const req=await get(requestPath(user.uid,sender));if(!req.exists()||req.val().to!==user.uid)return notify("Request no longer exists.");const record={createdAt:Date.now(),members:{[user.uid]:true,[sender]:true}};await set(friendPath(user.uid,sender),record);await set(friendPath(sender,user.uid),record);await remove(requestPath(user.uid,sender));notify("Friend added!")}catch(e){notify(friendlyError(e))}}
+function loadFriends(){listen(["friendships",user.uid],async s=>{const out=$("friendList");out.replaceChildren();if(!s.exists()){out.textContent="No friends yet.";say("friendCount","0");return}const entries=Object.entries(s.val());say("friendCount",entries.length);for(const [uid] of entries){const ps=await get(profilePath(uid)),p=ps.val();if(!p)continue;const presence=await get(path("presence",uid)),online=presence.val()?.state==="online"?"● Online":"Offline";makeRow(out,p.nickname,"@"+p.username+" · "+online,[["Message",()=>openChat(uid,p)],["Remove",()=>removeFriend(uid),"danger"]])}})}
+async function removeFriend(uid){if(!confirm("Remove this friend?"))return;try{await remove(friendPath(user.uid,uid));await remove(friendPath(uid,user.uid))}catch(e){notify(e.message)}}
 /* PRIVATE CHAT */
-async function openChat(uid,p){
- const f=await get(friendPath(user.uid,uid));
- if(!f.exists())return notify("You must be friends to chat.");
- const a=await isBlocked(user.uid,uid),b=await isBlocked(uid,user.uid);
- if(a.exists()||b.exists())return notify("Chat unavailable.");
- friend=uid;friendProfile=p;currentChat=chatId(user.uid,uid);
- lastTab=document.querySelector(".tab:not(.hidden)")?.id||"chats";
- page("chatPage");
- $("chatTitle").textContent=p.nickname;
- $("chatStatus").textContent="@"+p.username;
- $("chatMessages").textContent="Loading messages...";
- if(chatStop)chatStop();
- chatStop=onValue(path("chats",currentChat,"messages"),s=>{
-  const out=$("chatMessages");out.replaceChildren();
-  if(!s.exists()){out.textContent="No messages yet. Say hello!";return}
-  Object.values(s.val()).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).forEach(m=>{
-   const d=document.createElement("div");
-   d.className="bubble"+(m.sender===user.uid?" mine":"");
-   const t=document.createElement("div");t.textContent=m.text;
-   const sm=document.createElement("small");
-   sm.textContent=new Date(m.createdAt||Date.now()).toLocaleString();
-   d.append(t,sm);out.append(d);
-  });
-  out.scrollTop=out.scrollHeight;
- },e=>{$("chatMessages").textContent=e.message});
+async function openChat(uid,p){const f=await get(friendPath(user.uid,uid));if(!f.exists())return notify("You must be friends to chat.");const a=await isBlocked(user.uid,uid),b=await isBlocked(uid,user.uid);if(a.exists()||b.exists())return notify("Chat unavailable.");friend=uid;friendProfile=p;currentChat=chatId(user.uid,uid);lastPage="chats";page("chatPage");$("chatTitle").textContent=p.nickname;$("chatStatus").textContent="@"+p.username;$("chatMessages").textContent="Loading messages...";if(chatStop)chatStop();
+ chatStop=onValue(path("chats",currentChat,"messages"),s=>{const out=$("chatMessages");out.replaceChildren();if(!s.exists()){out.textContent="No messages yet. Say hello!";return}const entries=Object.entries(s.val()).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));say("messageCount",entries.length);entries.forEach(([id,m])=>{const d=document.createElement("div");d.className="bubble"+(m.sender===user.uid?" mine":"");const t=document.createElement("div");t.textContent=m.text;const sm=document.createElement("small");sm.textContent=new Date(m.createdAt||Date.now()).toLocaleString();d.append(t,sm);out.append(d)});out.scrollTop=out.scrollHeight},e=>{$("chatMessages").textContent=e.message})
 }
-async function sendMessage(){
- const text=clean($("chatInput").value);
- if(!text||!friend||!currentChat)return;
- if(text.length>2000)return;
- try{
-  const f=await get(friendPath(user.uid,friend));
-  if(!f.exists())return notify("You are no longer friends.");
-  const blocked=await isBlocked(user.uid,friend),blockedBy=await isBlocked(friend,user.uid);
-  if(blocked.exists()||blockedBy.exists())return notify("Chat is unavailable.");
-  await push(path("chats",currentChat,"messages"),{
-   sender:user.uid,text,createdAt:Date.now()
-  });
-  $("chatInput").value="";
- }catch(e){notify("Message failed: "+e.message)}
-}
-$("sendMessage").onclick=sendMessage;
-$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
-function loadChats(){
- listen(["friendships",user.uid],async s=>{
-  const out=$("chatList");out.replaceChildren();
-  if(!s.exists()){out.textContent="Add friends to start chatting.";return}
-  for(const [uid] of Object.entries(s.val())){
-   const p=(await get(profilePath(uid))).val();
-   if(p)makeRow(out,p.nickname,"@"+p.username,[
-    ["Open chat",()=>openChat(uid,p)]
-   ]);
-  }
- });
-}
-
-/* BLOCK AND REPORT */
-$("blockFriend").onclick=async()=>{
- if(!friend||!confirm("Block this user?"))return;
- try{
-  await set(path("blocks",user.uid,friend),{at:Date.now()});
-  await remove(friendPath(user.uid,friend));
-  await remove(friendPath(friend,user.uid));
-  if(chatStop)chatStop();chatStop=null;
-  friend=null;currentChat=null;
-  page("app");tab("friends");
-  notify("User blocked.");
- }catch(e){notify(e.message)}
-};
-$("reportFriend").onclick=async()=>{
- if(!friend)return;
- const reason=prompt("Briefly explain why you are reporting this user.");
- if(!clean(reason))return;
- try{
-  await push(path("reports"),{
-   reporter:user.uid,reported:friend,
-   reason:clean(reason).slice(0,300),createdAt:Date.now()
-  });
-  notify("Report submitted.");
- }catch(e){notify(e.message)}
-};
-
-/* COMMUNITY */
-function loadCommunity(){
- listen(["community","posts"],s=>{
-  const out=$("postList");out.replaceChildren();
-  if(!s.exists()){out.textContent="No community posts yet.";return}
-  const items=Object.entries(s.val()).sort((a,b)=>b[1].createdAt-a[1].createdAt).slice(0,40);
-  items.forEach(([id,p])=>{
-   const d=document.createElement("div");d.className="tile";
-   const h=document.createElement("strong");h.textContent=p.nickname+" · @"+p.username;
-   const t=document.createElement("p");t.textContent=p.text;
-   const sm=document.createElement("small");sm.className="muted";
-   sm.textContent=new Date(p.createdAt||Date.now()).toLocaleString();
-   d.append(h,t,sm);
-   if(p.uid===user.uid){
-    const b=document.createElement("button");b.className="danger small";b.textContent="Delete";
-    b.onclick=()=>remove(path("community","posts",id));d.append(b);
-   }
-   out.append(d);
-  });
- });
- listen(["community","polls"],s=>{
-  const out=$("pollList");out.replaceChildren();
-  if(!s.exists()){out.textContent="No polls yet.";return}
-  Object.entries(s.val()).forEach(([id,p])=>{
-   const d=document.createElement("div");d.className="tile";
-   const h=document.createElement("strong");h.textContent=p.question;d.append(h);
-   p.options.forEach((opt,i)=>{
-    const b=document.createElement("button");b.className="secondary small";
-    b.style.margin="4px";b.textContent=opt+" ("+(p.votes?.[i]||0)+")";
-    b.onclick=()=>vote(id,i);d.append(b);
-   });
-   out.append(d);
-  });
- });
-}
-$("publishPost").onclick=async()=>{
- const text=clean($("postText").value);
- if(!text)return;
- try{
-  await push(path("community","posts"),{
-   uid:user.uid,nickname:profile.nickname,
-   username:profile.username,text:text.slice(0,500),createdAt:Date.now()
-  });
-  $("postText").value="";
- }catch(e){notify(e.message)}
-};
-$("createPoll").onclick=async()=>{
- const question=clean($("pollQuestion").value);
- const a=clean($("pollA").value),b=clean($("pollB").value);
- if(!question||!a||!b)return notify("Enter a question and two options.");
- try{
-  await push(path("community","polls"),{
-   uid:user.uid,question,options:[a,b],votes:[0,0],
-   voters:{},createdAt:Date.now()
-  });
-  $("pollQuestion").value=$("pollA").value=$("pollB").value="";
- }catch(e){notify(e.message)}
-};
-async function vote(id,i){
- try{
-  const tx=await runTransaction(path("community","polls",id),p=>{
-   if(!p||p.voters?.[user.uid]!==undefined)return;
-   p.voters=p.voters||{};
-   p.votes=p.votes||[0,0];
-   p.voters[user.uid]=i;
-   p.votes[i]=(p.votes[i]||0)+1;
-   return p;
-  });
-  if(!tx.committed)notify("You have already voted.");
- }catch(e){notify(e.message)}
-}
-
-/* GAMING HUB */
-function renderFeed(id,s,key,empty){
- const out=$(id);out.replaceChildren();
- if(!s.exists()){out.textContent=empty;return}
- Object.values(s.val()).sort((a,b)=>b.createdAt-a.createdAt).slice(0,30).forEach(x=>{
-  const d=document.createElement("div");d.className="tile";
-  const t=document.createElement("strong");t.textContent=x[key]||"Community item";
-  const p=document.createElement("p");p.className="muted";
-  p.textContent=(x.nickname||"Gamer")+" · "+(x.game||x.detail||"");
-  d.append(t,p);out.append(d);
- });
-}
-function loadGames(){
- listen(["gaming","lfg"],s=>renderFeed("lfgList",s,"game","No player requests yet."));
- listen(["gaming","challenges"],s=>renderFeed("challengeList",s,"title","No challenges yet."));
- listen(["gaming","rooms"],s=>renderFeed("roomList",s,"name","No rooms yet."));
- listen(["profiles"],s=>{
-  const out=$("leaderboard");out.replaceChildren();
-  if(!s.exists())return;
-  Object.entries(s.val()).sort((a,b)=>(b[1].points||0)-(a[1].points||0)).slice(0,10).forEach(([uid,p],i)=>{
-   const d=document.createElement("div");d.className="row";
-   d.textContent=`${i+1}. ${p.nickname||"Gamer"} — ${p.points||0} XP`;
-   out.append(d);
-  });
- });
-}
-$("postLfg").onclick=async()=>{
- const game=clean($("lfgGame").value),detail=clean($("lfgMode").value);
- if(!game)return notify("Enter a game.");
- try{
-  await push(path("gaming","lfg"),{uid:user.uid,nickname:profile.nickname,game,detail,createdAt:Date.now()});
-  $("lfgGame").value=$("lfgMode").value="";
- }catch(e){notify(e.message)}
-};
-$("postChallenge").onclick=async()=>{
- const title=clean($("challengeTitle").value),game=clean($("challengeGame").value);
- if(!title||!game)return notify("Enter a title and game.");
- try{
-  await push(path("gaming","challenges"),{uid:user.uid,nickname:profile.nickname,title,game,createdAt:Date.now()});
-  $("challengeTitle").value=$("challengeGame").value="";
- }catch(e){notify(e.message)}
-};
-$("createRoom").onclick=async()=>{
- const name=clean($("roomName").value),game=clean($("roomGame").value);
- if(!name||!game)return notify("Enter a room name and game.");
- try{
-  await push(path("gaming","rooms"),{uid:user.uid,nickname:profile.nickname,name,game,createdAt:Date.now()});
-  $("roomName").value=$("roomGame").value="";
- }catch(e){notify(e.message)}
-};
-$("dailyReward").onclick=async()=>{
- const day=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Accra"});
- try{
-  const tx=await runTransaction(path("dailyClaims",user.uid,day),v=>v===null?{claimed:true,at:Date.now()}:undefined);
-  if(!tx.committed)return say("rewardMsg","Already claimed today.");
-  const result=await runTransaction(profilePath(user.uid),p=>{
-   if(!p)return;
-   p.points=(p.points||0)+10;
-   return p;
-  });
-  if(result.committed){
-   profile=result.snapshot.val();updateXP();
-   say("rewardMsg","10 XP added to your account!");
-  }
- }catch(e){say("rewardMsg",e.message)}
-};
-
-/* GAMING NEWS */
-$("openNews").onclick=()=>{
- page("newsPage");loadNews();
-};
-$("refreshNews").onclick=loadNews;
-async function loadNews(){
- const out=$("newsItems");out.textContent="Loading headlines...";
- try{
-  const feed="https://news.google.com/rss/search?q=video+games+gaming&hl=en-US&gl=US&ceid=US:en";
-  const response=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(feed));
-  if(!response.ok)throw Error("Feed unavailable");
-  const xml=new DOMParser().parseFromString(await response.text(),"text/xml");
-  const items=[...xml.querySelectorAll("item")].slice(0,12);
-  out.replaceChildren();
-  items.forEach(item=>{
-   const a=document.createElement("a");
-   a.textContent=item.querySelector("title")?.textContent||"Gaming news";
-   a.href=item.querySelector("link")?.textContent||"#";
-   a.target="_blank";a.rel="noopener noreferrer";
-   a.style="display:block;padding:12px 0;border-bottom:1px solid #38234f";
-   out.append(a);
-  });
-  if(!items.length)throw Error("No headlines");
- }catch(e){out.textContent="News is temporarily unavailable. Try again later."}
-}
-
-/* INITIAL STATE */
+async function sendMessage(){const text=clean($("chatInput").value);if(!text||!friend||!currentChat||text.length>2000)return;try{const f=await get(friendPath(user.uid,friend));if(!f.exists())return notify("You are no longer friends.");const blocked=await isBlocked(user.uid,friend),blockedBy=await isBlocked(friend,user.uid);if(blocked.exists()||blockedBy.exists())return notify("Chat is unavailable.");await push(path("chats",currentChat,"messages"),{sender:user.uid,text,createdAt:Date.now()});$("chatInput").value=""}catch(e){notify("Message failed: "+friendlyError(e))}}
+$("sendMessage").onclick=sendMessage;$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
+function loadChats(){listen(["friendships",user.uid],async s=>{const out=$("chatList");out.replaceChildren();if(!s.exists()){out.textContent="Add friends to start chatting.";return}for(const [uid] of Object.entries(s.val())){const ps=await get(profilePath(uid)),p=ps.val();if(p)makeRow(out,p.nickname,"@"+p.username,[["Open chat",()=>openChat(uid,p)]])}})}
+$("blockFriend").onclick=async()=>{if(!friend||!confirm("Block this user?"))return;try{await set(path("blocks",user.uid,friend),{at:Date.now()});await remove(friendPath(user.uid,friend));await remove(friendPath(friend,user.uid));if(chatStop)chatStop();chatStop=null;friend=null;currentChat=null;go("friends");notify("User blocked.")}catch(e){notify(e.message)}};
+$("reportFriend").onclick=async()=>{if(!friend)return;const reason=prompt("Briefly explain why you are reporting this user.");if(!clean(reason))return;try{await push(path("reports"),{reporter:user.uid,reported:friend,reason:clean(reason).slice(0,300),createdAt:Date.now()});notify("Report submitted.")}catch(e){notify(e.message)}};
+/* COMMUNITY POSTS + POLLS */
+function loadCommunity(){listen(["community","posts"],s=>{const out=$("postList");out.replaceChildren();if(!s.exists()){out.textContent="No community posts yet.";return}Object.entries(s.val()).sort((a,b)=>b[1].createdAt-a[1].createdAt).slice(0,40).forEach(([id,p])=>{const d=document.createElement("div");d.className="tile post";const h=document.createElement("strong");h.textContent=p.nickname+" · @"+p.username;const t=document.createElement("p");t.textContent=p.text;const sm=document.createElement("small");sm.className="muted";sm.textContent=new Date(p.createdAt||Date.now()).toLocaleString();d.append(h,t,sm);if(p.uid===user.uid){const b=document.createElement("button");b.className="danger small";b.textContent="Delete";b.onclick=()=>remove(path("community","posts",id));d.append(b)}out.append(d)})});
+ listen(["community","polls"],s=>{const out=$("pollList");out.replaceChildren();if(!s.exists()){out.textContent="No polls yet.";return}Object.entries(s.val()).forEach(([id,p])=>{const d=document.createElement("div");d.className="tile post";const h=document.createElement("strong");h.textContent=p.question;d.append(h);(p.options||[]).forEach((opt,i)=>{const b=document.createElement("button");b.className="secondary small";b.style.margin="4px";b.textContent=opt+" ("+(p.votes?.[i]||0)+")";b.onclick=()=>vote(id,i);d.append(b)});out.append(d)})})}
+$("publishPost").onclick=async()=>{const text=clean($("postText").value);if(!text)return;try{await push(path("community","posts"),{uid:user.uid,nickname:profile.nickname,username:profile.username,text:text.slice(0,500),createdAt:Date.now()});$("postText").value=""}catch(e){notify(e.message)}};
+$("createPoll").onclick=async()=>{const question=clean($("pollQuestion").value),a=clean($("pollA").value),b=clean($("pollB").value);if(!question||!a||!b)return notify("Enter a question and two options.");try{await push(path("community","polls"),{uid:user.uid,question,options:[a,b],votes:[0,0],voters:{},createdAt:Date.now()});$("pollQuestion").value=$("pollA").value=$("pollB").value=""}catch(e){notify(e.message)}};
+async function vote(id,i){try{const tx=await runTransaction(path("community","polls",id),p=>{if(!p||p.voters?.[user.uid]!==undefined)return;p.voters=p.voters||{};p.votes=p.votes||[0,0];p.voters[user.uid]=i;p.votes[i]=(p.votes[i]||0)+1;return p});if(!tx.committed)notify("You have already voted.")}catch(e){notify(e.message)}}
+/* GAMING HUB + LEADERBOARD */
+function renderFeed(id,s,key,empty){const out=$(id);out.replaceChildren();if(!s.exists()){out.textContent=empty;return}Object.values(s.val()).sort((a,b)=>b.createdAt-a.createdAt).slice(0,30).forEach(x=>{const d=document.createElement("div");d.className="tile post";const t=document.createElement("strong");t.textContent=x[key]||"Community item";const p=document.createElement("p");p.className="muted";p.textContent=(x.nickname||"Gamer")+" · "+(x.game||x.detail||"");d.append(t,p);out.append(d)})}
+function loadGames(){listen(["gaming","lfg"],s=>renderFeed("lfgList",s,"game","No player requests yet."));listen(["gaming","challenges"],s=>renderFeed("challengeList",s,"title","No challenges yet."));listen(["gaming","rooms"],s=>renderFeed("roomList",s,"name","No rooms yet."));
+ listen(["profiles"],s=>{const out=$("leaderboard");out.replaceChildren();if(!s.exists())return;Object.entries(s.val()).sort((a,b)=>(b[1].points||0)-(a[1].points||0)).slice(0,20).forEach(([uid,p],i)=>{const d=document.createElement("div");d.className="row";const av=document.createElement("div");av.className="avatar small-avatar";av.textContent=(p.nickname||"G")[0].toUpperCase();const info=document.createElement("div");info.className="grow";const name=document.createElement("strong");name.textContent=(i+1)+". "+(p.nickname||"Gamer");const sub=document.createElement("div");sub.className="muted";sub.textContent="@"+(p.username||"player");info.append(name,sub);const score=document.createElement("strong");score.textContent=(p.points||0)+" XP";d.append(av,info,score);out.append(d)})})}
+$("postLfg").onclick=async()=>{const game=clean($("lfgGame").value),detail=clean($("lfgMode").value);if(!game)return notify("Enter a game.");try{await push(path("gaming","lfg"),{uid:user.uid,nickname:profile.nickname,game,detail,createdAt:Date.now()});$("lfgGame").value=$("lfgMode").value=""}catch(e){notify(e.message)}};
+$("postChallenge").onclick=async()=>{const title=clean($("challengeTitle").value),game=clean($("challengeGame").value);if(!title||!game)return notify("Enter a title and game.");try{await push(path("gaming","challenges"),{uid:user.uid,nickname:profile.nickname,title,game,createdAt:Date.now()});$("challengeTitle").value=$("challengeGame").value=""}catch(e){notify(e.message)}};
+$("createRoom").onclick=async()=>{const name=clean($("roomName").value),game=clean($("roomGame").value);if(!name||!game)return notify("Enter a room name and game.");try{await push(path("gaming","rooms"),{uid:user.uid,nickname:profile.nickname,name,game,createdAt:Date.now()});$("roomName").value=$("roomGame").value=""}catch(e){notify(e.message)}};
+async function claimDaily(target){const day=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Accra"});try{const tx=await runTransaction(path("dailyClaims",user.uid,day),v=>v===null?{claimed:true,at:Date.now()}:undefined);if(!tx.committed){say(target,"Already claimed today.");return}const result=await runTransaction(profilePath(user.uid),p=>{if(!p)return;p.points=(p.points||0)+10;return p});if(result.committed){profile=result.snapshot.val();updateXP();say(target,"10 XP added to your account!")}else say(target,"Reward could not be applied. Contact support.")}catch(e){say(target,friendlyError(e))}}
+$("dailyReward").onclick=()=>claimDaily("rewardMsg");$("dailyReward2").onclick=()=>claimDaily("rewardMsg2");
+/* NEWS */
+$("openNews").onclick=()=>{page("newsPage");loadNews()};$("refreshNews").onclick=loadNews;
+async function loadNews(){const out=$("newsItems");out.textContent="Loading headlines...";try{const feed="https://news.google.com/rss/search?q=video+games+gaming&hl=en-US&gl=US&ceid=US:en";const response=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(feed));if(!response.ok)throw Error("Feed unavailable");const xml=new DOMParser().parseFromString(await response.text(),"text/xml"),items=[...xml.querySelectorAll("item")].slice(0,12);out.replaceChildren();items.forEach(item=>{const a=document.createElement("a");a.textContent=item.querySelector("title")?.textContent||"Gaming news";a.href=item.querySelector("link")?.textContent||"#";a.target="_blank";a.rel="noopener noreferrer";a.style="display:block;padding:12px 0;border-bottom:1px solid #26304a";out.append(a)});if(!items.length)throw Error("No headlines")}catch(e){out.textContent="News is temporarily unavailable. Try again later."}}
+/* Initial unauthenticated view */
 page("welcome");
 </script>
 </body>
