@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "ChatZone — Gaming Community",
+  "short_name": "ChatZone",
+  "description": "Play, connect and compete with gamers.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b18",
+  "theme_color": "#080b18",
+  "categories": ["games", "social", "entertainment"],
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
