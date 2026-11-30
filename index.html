@@ -496,7 +496,7 @@ const firebaseConfig={
 };
 // SECURITY SETUP: set this to the owner's Firebase Authentication UID after deployment.
 // Keep owner authorization in Firebase rules / server claims too; this client check is only UI gating.
-const CHATZONE_OWNER_UID="qHqBXWK9pvSOfuBsWgjbg7yUgOm1";
+const CHATZONE_OWNER_UID="bdEHxLKz9PVzHPtemEhIaWdBjw23";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id),path=(...p)=>ref(db,p.join("/"));
 let user=null,profile=null,friend=null,friendProfile=null,currentChat=null,chatStop=null,typingStop=null,callWatchStop=null,callStop=[],rtc=null,localStream=null,activeCallId=null,typingTimer=null;
