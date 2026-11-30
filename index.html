@@ -290,6 +290,7 @@ input,textarea,select{background:linear-gradient(145deg,#10191a,#0a1112);border-
   <button data-page="friends"><span class="ico">♧</span>Friends</button>
   <button data-page="community"><span class="ico">🌐</span>Community</button>
   <button data-page="monetization"><span class="ico">💎</span>Premium & Store</button>
+  <button type="button" id="newsNavButton"><span class="ico">🎬</span>Movies & Gaming News</button>
   <button data-page="owner" class="hidden"><span class="ico">📊</span>Owner Revenue</button>
   <button data-page="chats"><span class="ico">▣</span>Messages</button>
   <button data-page="settings"><span class="ico">⚙</span>Settings</button>
@@ -511,7 +512,7 @@ const firebaseConfig={
 };
 // SECURITY SETUP: set this to the owner's Firebase Authentication UID after deployment.
 // Keep owner authorization in Firebase rules / server claims too; this client check is only UI gating.
-const CHATZONE_OWNER_UID="qHqBXWK9pvSOfuBsWgjbg7yUgOm1";
+const CHATZONE_OWNER_UID="bdEHxLKz9PVzHPtemEhIaWdBjw23";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id),path=(...p)=>ref(db,p.join("/"));
 let user=null,profile=null,friend=null,friendProfile=null,currentChat=null,chatStop=null,typingStop=null,callWatchStop=null,callStop=[],rtc=null,localStream=null,activeCallId=null,typingTimer=null;
@@ -545,6 +546,7 @@ function tab(id){
 function back(){if(!$("chatPage").classList.contains("hidden"))page("app");else if(!$("settings").classList.contains("hidden"))page("app");else if(!$("newsPage").classList.contains("hidden"))go("games");else go("dashboard")}
 $("chatBack").onclick=()=>go("chats");
 $("quickGames").onclick=()=>go("games");
+$("newsNavButton")?.addEventListener("click",()=>{page("newsPage");loadNews("movies")});
 $("heroJoin").onclick=()=>{$("email").focus();$("authMsg").textContent="Sign in or create an account to enter the arena."};
 $("heroExplore").onclick=()=>document.querySelector("#welcome .auth-wrap").scrollIntoView({behavior:"smooth"});
 $("launchGame").onclick=()=>{go("games");$("czGameModal").classList.add("hidden");document.querySelector(".cz-phone-games")?.scrollIntoView({behavior:"smooth",block:"center"});};
@@ -565,7 +567,19 @@ function enquiryNotReady(msgId){say(msgId,"Enquiry form is ready, but secure req
 $("sponsorSubmit")?.addEventListener("click",()=>enquiryNotReady("sponsorMsg"));
 $("advertiserSubmit")?.addEventListener("click",()=>enquiryNotReady("advertiserMsg"));
 $("businessApply")?.addEventListener("click",()=>enquiryNotReady("businessMsg"));
-function updateOwnerVisibility(){const allowed=!!user&&!!CHATZONE_OWNER_UID&&user.uid===CHATZONE_OWNER_UID;const ownerNav=document.querySelectorAll('[data-page="owner"]');ownerNav.forEach(b=>b.classList.toggle("hidden",!allowed));if(!allowed&&lastPage==="owner")go("dashboard");show("ownerSetupNotice",!allowed);show("ownerDashboardData",false);}
+function updateOwnerVisibility(){
+ const allowed=!!user&&!!CHATZONE_OWNER_UID&&user.uid===CHATZONE_OWNER_UID;
+ const ownerNav=document.querySelectorAll('[data-page="owner"]');
+ ownerNav.forEach(b=>b.classList.toggle("hidden",!allowed));
+ if(!allowed&&lastPage==="owner")go("dashboard");
+ show("ownerSetupNotice",!allowed);
+ show("ownerDashboardData",allowed);
+ if(allowed){
+  const requests=$("czOwnerRequests"),payments=$("czOwnerPayments");
+  if(requests)requests.textContent="No business requests have been connected to this dashboard yet.";
+  if(payments)payments.textContent="No verified payment records are connected yet. Revenue stays at GH₵0 until a secure payment provider and server-side verification are configured.";
+ }
+}
 
 
 $("google").onclick=async()=>{try{await signInWithRedirect(auth,provider)}catch(e){say("authMsg",e.message)}};
