@@ -236,6 +236,24 @@ input:focus,textarea:focus,select:focus{border-color:#b46aff;box-shadow:0 0 0 3p
 @media(max-width:700px){.cz-mini-art{height:100px}.cz-mini-card{border-radius:15px}.hero-game{background-position:58% center}.panel{border-radius:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
+
+/* ChatZone monetization interface */
+.revenue-hero{background:radial-gradient(ellipse at 85% 15%,#9a52ff44,transparent 45%),linear-gradient(120deg,#17152f,#0c1428);border-color:#6748a5}
+.revenue-hero h2{font-size:clamp(22px,4vw,34px);margin:12px 0 5px}
+.cz-price-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.cz-price-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.cz-price-card h2{font-size:21px;margin:4px 0}
+.cz-price{font-size:29px;font-weight:950;color:#d9c1ff}
+.cz-price small{font-size:11px;color:var(--muted);font-weight:600}
+.cz-price-card ul{padding-left:18px;color:#c1cbe0;font-size:12px;line-height:2;flex:1}
+.cz-price-card button{width:100%}.featured-price{border-color:#9a64e9;box-shadow:0 0 30px #9257ff20}
+.store-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.store-item{padding:12px;border:1px solid var(--line);background:#0b1323;border-radius:12px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.store-item .muted{min-height:28px}.store-item button{margin-top:5px}
+.store-art{height:82px;border-radius:9px;display:grid;place-items:center;font-size:35px;text-shadow:0 0 22px currentColor}
+.art-purple{background:linear-gradient(135deg,#321b64,#171b38);color:#d7aaff}.art-cyan{background:linear-gradient(135deg,#10495b,#111c39);color:#69f5ff}.art-gold{background:linear-gradient(135deg,#60451a,#201a32);color:#ffdc7c}.art-pink{background:linear-gradient(135deg,#62204e,#24183b);color:#ff9bd9}
+@media(max-width:850px){.cz-price-grid{grid-template-columns:1fr}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -250,6 +268,8 @@ input:focus,textarea:focus,select:focus{border-color:#b46aff;box-shadow:0 0 0 3p
   <button data-page="leaderboard"><span class="ico">🏆</span>Rankings</button>
   <button data-page="friends"><span class="ico">♧</span>Friends</button>
   <button data-page="community"><span class="ico">🌐</span>Community</button>
+  <button data-page="monetization"><span class="ico">💎</span>Premium & Store</button>
+  <button data-page="owner" class="hidden"><span class="ico">📊</span>Owner Revenue</button>
   <button data-page="chats"><span class="ico">▣</span>Messages</button>
   <button data-page="settings"><span class="ico">⚙</span>Settings</button>
  </nav>
@@ -390,6 +410,32 @@ input:focus,textarea:focus,select:focus{border-color:#b46aff;box-shadow:0 0 0 3p
   <div class="panel" style="margin-top:14px"><h2>📊 CREATE A POLL</h2><input id="pollQuestion" maxlength="150" placeholder="Ask the community"><div class="section-grid"><input id="pollA" maxlength="60" placeholder="Option one"><input id="pollB" maxlength="60" placeholder="Option two"></div><button id="createPoll">CREATE POLL</button></div>
   <div class="lower-grid"><div class="panel"><h2>COMMUNITY POSTS</h2><div id="postList"></div></div><div class="panel"><h2>COMMUNITY POLLS</h2><div id="pollList"></div></div></div>
  </section>
+ <section id="monetizationPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">SUPPORT THE NEXUS</div><h1>Premium & Store</h1><div class="muted">Chat and core gaming stay free. Buy optional cosmetics and upgrades.</div></div><span class="tag">GHS · GH₵</span></div>
+  <div class="panel revenue-hero"><span class="eyebrow">CHATZONE PLUS</span><h2>Make your profile legendary.</h2><p class="muted">No pay-to-win boosts. Premium is for identity, style and community extras.</p></div>
+  <div class="section-grid cz-price-grid">
+   <div class="panel cz-price-card"><span class="tag">FREE FOREVER</span><h2>Free</h2><div class="cz-price">GH₵0 <small>/ month</small></div><p class="muted">Chat, friends, community and standard games.</p><ul><li>Private messages</li><li>Basic gamer profile</li><li>Community access</li></ul><button class="secondary" disabled>YOUR FREE PLAN</button></div>
+   <div class="panel cz-price-card featured-price"><span class="tag">MOST POPULAR</span><h2>Premium</h2><div class="cz-price">GH₵15 <small>/ month</small></div><p class="muted">Extra ways to express your gamer identity.</p><ul><li>Premium profile frames</li><li>Exclusive name colours</li><li>Premium themes and badges</li></ul><button data-buy-plan="premium">GET PREMIUM</button></div>
+   <div class="panel cz-price-card"><span class="tag">ELITE STYLE</span><h2>Elite</h2><div class="cz-price">GH₵30 <small>/ month</small></div><p class="muted">More customization and community perks.</p><ul><li>Everything in Premium</li><li>Elite profile effects</li><li>Access to premium club features</li></ul><button data-buy-plan="elite">JOIN ELITE</button></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2>🎨 Cosmetic Store</h2><p class="muted">Cosmetic items only. They do not improve game scores or competitive power.</p><div class="store-grid">
+   <div class="store-item"><div class="store-art art-purple">✦</div><strong>Void Frame</strong><p class="muted">Neon profile border</p><b>GH₵5</b><button class="small" data-buy-item="void-frame">BUY</button></div>
+   <div class="store-item"><div class="store-art art-cyan">◈</div><strong>Cyber Theme</strong><p class="muted">Profile colour theme</p><b>GH₵8</b><button class="small" data-buy-item="cyber-theme">BUY</button></div>
+   <div class="store-item"><div class="store-art art-gold">♛</div><strong>Champion Title</strong><p class="muted">Decorative title</p><b>GH₵10</b><button class="small" data-buy-item="champion-title">BUY</button></div>
+   <div class="store-item"><div class="store-art art-pink">✧</div><strong>Nova Effect</strong><p class="muted">Profile glow effect</p><b>GH₵12</b><button class="small" data-buy-item="nova-effect">BUY</button></div>
+  </div></div>
+  <div class="section-grid" style="margin-top:14px">
+   <div class="panel"><h2>🏆 Sponsor a Tournament</h2><p class="muted">Businesses can sponsor a tournament banner, event listing or announcement.</p><label>Business / organizer name</label><input id="sponsorName" maxlength="80" placeholder="Your business name"><label>Contact email</label><input id="sponsorEmail" type="email" placeholder="you@example.com"><label>Game and event details</label><textarea id="sponsorDetails" maxlength="600" placeholder="Game, date, prize details and requested promotion"></textarea><button id="sponsorSubmit">SUBMIT SPONSORSHIP ENQUIRY</button><p id="sponsorMsg" class="muted"></p></div>
+   <div class="panel"><h2>📣 Advertise on ChatZone</h2><p class="muted">For gaming shops, creators, esports teams and gaming services.</p><label>Advertiser / creator name</label><input id="advertiserName" maxlength="80" placeholder="Business or creator name"><label>Contact email</label><input id="advertiserEmail" type="email" placeholder="you@example.com"><label>What do you want to promote?</label><textarea id="advertiserDetails" maxlength="600" placeholder="Describe your advert, audience and destination link"></textarea><button id="advertiserSubmit">REQUEST ADVERTISING</button><p id="advertiserMsg" class="muted"></p></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2>🏢 Business account</h2><p class="muted">Apply for a business profile to manage campaigns, promote gaming products and sponsor community events. Every promotion is reviewed before it appears.</p><label>Business name</label><input id="businessName" maxlength="80" placeholder="Business name"><label>Business email</label><input id="businessEmail" type="email" placeholder="business@example.com"><label>Business category</label><select id="businessCategory"><option>Gaming shop</option><option>Esports team</option><option>Game creator / streamer</option><option>Gaming accessories</option><option>Other</option></select><button id="businessApply">APPLY FOR BUSINESS ACCOUNT</button><p id="businessMsg" class="muted"></p></div>
+  <p class="muted" style="margin-top:12px">Payment methods planned: Visa / Mastercard and Ghana Mobile Money (MTN, Telecel and AT Money). Checkout is not activated until the secure payment server is configured. No payment will be taken by these buttons yet.</p>
+ </section>
+ <section id="ownerPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">PRIVATE CONTROL ROOM</div><h1>Owner Revenue Dashboard</h1><div class="muted">Visible only to the configured website owner account.</div></div><span class="tag">OWNER ONLY</span></div>
+  <div class="panel" id="ownerSetupNotice"><h2>🔐 Owner access needs setup</h2><p class="muted">This dashboard is locked until your Firebase Authentication UID is added to the owner configuration and protected by database rules. A hidden button or browser-only check is not sufficient security.</p><p class="muted">No revenue figures are displayed until real payment records are verified by the payment server.</p></div>
+  <div id="ownerDashboardData" class="hidden"><div class="stats-grid"><div class="stat-card"><div class="stat-label">Verified revenue</div><div class="stat-num" id="czRevenue">GH₵0.00</div></div><div class="stat-card"><div class="stat-label">Premium members</div><div class="stat-num" id="czPremiumCount">0</div></div><div class="stat-card"><div class="stat-label">Advertisers</div><div class="stat-num" id="czAdvertiserCount">0</div></div><div class="stat-card"><div class="stat-label">Sponsored events</div><div class="stat-num" id="czSponsorCount">0</div></div></div><div class="panel" style="margin-top:14px"><h2>Incoming business requests</h2><div id="czOwnerRequests" class="muted">No requests loaded.</div></div><div class="panel" style="margin-top:14px"><h2>Payment and subscription activity</h2><div id="czOwnerPayments" class="muted">No verified payments loaded.</div></div></div>
+ </section>
 </section>
 <!-- CHATZONE ARCADE / GAME LAUNCHER -->
 <div id="czGameModal" class="cz-game-modal hidden" role="dialog" aria-modal="true" aria-label="ChatZone games">
@@ -410,7 +456,7 @@ input:focus,textarea:focus,select:focus{border-color:#b46aff;box-shadow:0 0 0 3p
 <!-- SETTINGS -->
 <section id="settings" class="hidden"><div class="page-head"><div><div class="welcome-small">ACCOUNT CONTROL</div><h1>Settings</h1></div></div><div class="panel">
  <h2>PROFILE SETTINGS</h2><label>Display name</label><input id="editNick" maxlength="20"><label>Username</label><input id="editUser" maxlength="20"><label>Gamer tag</label><input id="editTag" maxlength="24"><label>Bio</label><textarea id="editBio" maxlength="160"></textarea><label>Favourite games</label><input id="editGames" maxlength="150"><label>Platform</label><select id="editPlatform"><option>Mobile</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo</option><option>Multiple platforms</option></select><button id="saveProfile">SAVE PROFILE</button><p id="settingsMsg" class="notice"></p>
- <hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>APPEARANCE & PRIVACY</h2><p class="muted">Chat notifications can be enabled in a conversation. Background push notifications require a deployed service worker and Firebase Cloud Messaging VAPID key.</p><label>Theme</label><select id="theme"><option value="purple">Neon purple</option><option value="cyan">Cyber cyan</option><option value="pink">Neon pink</option><option value="green">Matrix green</option></select><button id="saveTheme" class="secondary">APPLY THEME</button><label>Friend requests</label><select id="privacy"><option value="everyone">Everyone</option><option value="nobody">Nobody</option></select><label>Online status</label><select id="presenceSetting"><option value="online">Show online</option><option value="hidden">Hide online</option></select><button id="savePrivacy" class="secondary">SAVE PRIVACY</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><button id="copyLink" class="secondary">COPY PROFILE LINK</button> <button id="logout" class="danger">SIGN OUT</button>
+ <hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>APPEARANCE & PRIVACY</h2><p class="muted">Chat notifications can be enabled in a conversation. Background push notifications require a deployed service worker and Firebase Cloud Messaging VAPID key.</p><label>Theme</label><select id="theme"><option value="purple">Neon purple</option><option value="cyan">Cyber cyan</option><option value="pink">Neon pink</option><option value="green">Matrix green</option></select><button id="saveTheme" class="secondary">APPLY THEME</button><label>Friend requests</label><select id="privacy"><option value="everyone">Everyone</option><option value="nobody">Nobody</option></select><label>Online status</label><select id="presenceSetting"><option value="online">Show online</option><option value="hidden">Hide online</option></select><button id="savePrivacy" class="secondary">SAVE PRIVACY</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><button id="copyLink" class="secondary">COPY PROFILE LINK</button> <button id="copyFirebaseUid" class="secondary">COPY FIREBASE OWNER ID</button><span id="firebaseUidMsg" class="muted"></span> <button id="logout" class="danger">SIGN OUT</button>
  </div></section>
 <section id="newsPage" class="panel hidden"><div class="page-head"><div><h1>Gaming headlines</h1><div class="muted">News links from external publishers.</div></div><button id="refreshNews" class="secondary">REFRESH</button></div><div id="newsItems"></div></section>
 </main>
@@ -436,6 +482,9 @@ const firebaseConfig={
  appId:"1:706719567863:web:c45901a666cea84b5368f2",
  measurementId:"G-L3QQF7E0WZ"
 };
+// SECURITY SETUP: set this to the owner's Firebase Authentication UID after deployment.
+// Keep owner authorization in Firebase rules / server claims too; this client check is only UI gating.
+const CHATZONE_OWNER_UID="";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id),path=(...p)=>ref(db,p.join("/"));
 let user=null,profile=null,friend=null,friendProfile=null,currentChat=null,chatStop=null,typingStop=null,callWatchStop=null,callStop=[],rtc=null,localStream=null,activeCallId=null,typingTimer=null;
@@ -455,7 +504,8 @@ function page(id){
  if(id==="app")showAppPage(lastPage);
 }
 function showAppPage(id){
- const map={dashboard:"dashboardPage",chats:"chatsPage",friends:"friendsPage",games:"gamesPage",challenges:"challengesPage",leaderboard:"leaderboardPage",community:"communityPage"};
+ const map={dashboard:"dashboardPage",chats:"chatsPage",friends:"friendsPage",games:"gamesPage",challenges:"challengesPage",leaderboard:"leaderboardPage",community:"communityPage",monetization:"monetizationPage",owner:"ownerPage"};
+ if(id==="owner"&&(!user||!CHATZONE_OWNER_UID||user.uid!==CHATZONE_OWNER_UID)){notify("Owner dashboard is locked until owner security is configured.");id="dashboard";}
  Object.values(map).forEach(x=>show(x,false));show(map[id]||map.dashboard,true);
  lastPage=id;
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
@@ -476,9 +526,20 @@ $("dashboardPlay").onclick=()=>go("games");
 $("goGames").onclick=()=>go("games");
 $("notificationBtn").onclick=()=>notify("Your latest friend requests and messages are shown in their respective sections.");
 $("topAvatar").onclick=()=>openSettings();
+$("copyFirebaseUid")?.addEventListener("click",async()=>{if(!user)return;try{await navigator.clipboard.writeText(user.uid);say("firebaseUidMsg","Firebase UID copied. Paste it into this chat.");}catch(e){say("firebaseUidMsg","Your Firebase UID: "+user.uid);}});
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.page;if(id==="settings")openSettings();else go(id)}));
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
 $("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){go("friends");tab("find");$("searchName").value=clean(e.target.value).replace(/^@/,"");searchUser()}});
+
+// Monetization UI: requests are not submitted until protected database rules and payment backend are configured.
+function monetizationNotReady(){notify("Checkout is not live yet. Secure payment setup is still required.");}
+document.querySelectorAll("[data-buy-plan],[data-buy-item]").forEach(btn=>btn.addEventListener("click",monetizationNotReady));
+function enquiryNotReady(msgId){say(msgId,"Enquiry form is ready, but secure request storage is not configured yet. Please contact the site owner directly for now.");}
+$("sponsorSubmit")?.addEventListener("click",()=>enquiryNotReady("sponsorMsg"));
+$("advertiserSubmit")?.addEventListener("click",()=>enquiryNotReady("advertiserMsg"));
+$("businessApply")?.addEventListener("click",()=>enquiryNotReady("businessMsg"));
+function updateOwnerVisibility(){const allowed=!!user&&!!CHATZONE_OWNER_UID&&user.uid===CHATZONE_OWNER_UID;const ownerNav=document.querySelectorAll('[data-page="owner"]');ownerNav.forEach(b=>b.classList.toggle("hidden",!allowed));if(!allowed&&lastPage==="owner")go("dashboard");show("ownerSetupNotice",!allowed);show("ownerDashboardData",false);}
+
 
 $("google").onclick=async()=>{try{await signInWithRedirect(auth,provider)}catch(e){say("authMsg",e.message)}};
 $("switchAuth").onclick=()=>{mode=mode==="login"?"register":"login";say("authTitle",mode==="login"?"Welcome Back":"Create Your Account");$("authAction").textContent=mode==="login"?"SIGN IN":"CREATE ACCOUNT";$("switchAuth").textContent=mode==="login"?"Create an account":"Already have an account? Sign in";show("confirmBox",mode==="register");$("forgot").classList.toggle("hidden",mode==="register");$("password").autocomplete=mode==="register"?"new-password":"current-password"};
@@ -508,7 +569,7 @@ $("createProfile").onclick=async()=>{
  }catch(e){say("setupMsg","Could not create profile: "+friendlyError(e))}finally{busy=false}
 };
 async function start(){
- page("app");applyTheme(profile.theme||"purple");
+ page("app");updateOwnerVisibility();applyTheme(profile.theme||"purple");
  $("myNick").textContent=profile.nickname||"Gamer";$("myHandle").textContent="@"+(profile.username||"");
  $("myAvatar").textContent=$("sideAvatar").textContent=$("topAvatar").textContent=(profile.nickname||"G")[0].toUpperCase();
  $("sideNick").textContent=profile.nickname||"Gamer";$("topGreeting").textContent="Welcome back, "+(profile.nickname||"Gamer");
