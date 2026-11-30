@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="ChatZone — Play, connect and compete with gamers.">
 <meta name="google-site-verification" content="thwuLOKGo7ve6vIHnNjg53PzsqHfvgseK7f3u9uX7i4">
-<title>ChatZone — Tactical Gaming Network</title>
+<title>ChatZone — Tactical Command Network</title>
 <style>
 :root{
  --bg:#070914;--surface:#0c1020;--panel:#101629;--panel2:#151d32;--line:#222d48;
@@ -288,54 +288,92 @@ button{border-radius:5px;text-transform:uppercase;letter-spacing:.55px;backgroun
 @media(max-width:600px){.cz-publish-grid{grid-template-columns:1fr}.cz-channel-compose{flex-direction:column}.cz-depot-emblem{width:65px;height:65px;flex-basis:65px}.cz-library-art{height:80px}}
 
 
-/* CHATZONE NEXUS — COMPLETE TACTICAL UI POLISH */
-:root{--bg:#080d11;--surface:#11191e;--panel:#172127;--panel2:#202d33;--line:#3b4b51;--purple:#d7a84b;--pink:#d85b43;--cyan:#91aeb2;--green:#d7a84b;--shadow:0 20px 55px #000b}
-body{background:radial-gradient(ellipse at 78% -8%,#b68a3b20,transparent 32%),radial-gradient(ellipse at 0% 78%,#49636c20,transparent 34%),linear-gradient(135deg,#070c10,#10191e 58%,#080d11);color:#f3f5f2}
-.sidebar{width:248px;padding:23px 16px;background:linear-gradient(180deg,#121c22f7,#080e12fa);border-right:1px solid #45545a;box-shadow:12px 0 45px #0004}
-.brand{font-size:21px;letter-spacing:1.4px}.brand-mark{width:42px;height:42px;border-radius:6px;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
-.nav-label{color:#a18b61;letter-spacing:2px}.side-nav{gap:7px}.side-nav button{min-height:43px;border-radius:5px;font-size:12px;letter-spacing:.35px;text-transform:uppercase}
-.side-nav button.active,.side-nav button:hover{background:linear-gradient(90deg,#d7a84b27,#d7a84b05);border-color:#b48b4b77;box-shadow:inset 3px 0 #d7a84b,0 8px 22px #0004}
-.main{margin-left:248px;padding:0 30px 55px}.topbar{height:78px;background:#0b1216ed;border-bottom:1px solid #435158}.top-name{letter-spacing:.7px;text-transform:uppercase}.search-wrap input{border-radius:5px;background:#101a1f}.content{padding-top:25px}
-button{border-radius:5px;min-height:39px;padding:10px 15px;text-transform:uppercase;letter-spacing:.65px;font-size:11px;font-weight:900;background:linear-gradient(115deg,#e4bd69,#9b7137);border:1px solid #f0d18c;color:#151a1c;box-shadow:0 4px 0 #584326,0 10px 24px #0007;transition:transform .16s,filter .16s,box-shadow .16s}
-button:hover{filter:brightness(1.13);transform:translateY(-2px);box-shadow:0 6px 0 #584326,0 15px 30px #0009}
-button:active{transform:translateY(1px);box-shadow:0 1px 0 #584326}button:disabled{filter:grayscale(.65);opacity:.5;transform:none;box-shadow:none}
-button.secondary,.tabs button,.side-nav button,.bottom-nav button,.icon-btn,.top-profile{background:linear-gradient(145deg,#27353b,#121c21);border:1px solid #48585f;color:#e6ece9;box-shadow:inset 0 1px #ffffff12,0 6px 18px #0006}
-button.secondary:hover,.tabs button:hover,.icon-btn:hover{border-color:#d7a84b;color:#f4dfad}
-button.success{background:linear-gradient(120deg,#4bbaa0,#176b60);color:#061512;border-color:#79d6c0}button.danger{background:linear-gradient(120deg,#c94f3d,#772e2c);color:#fff;border-color:#d46c55}
-input,textarea,select{border-radius:5px;background:linear-gradient(145deg,#111c21,#0a1115);border-color:#35474e;color:#f4f5f1}input:focus,textarea:focus,select:focus{border-color:#d7a84b;box-shadow:0 0 0 3px #d7a84b20}
-.panel,.tile,.stat-card,.activity,.achievement,.game-item{border-radius:7px;background:linear-gradient(145deg,#1a282e,#0c151a);border:1px solid #3b4c53;box-shadow:0 18px 45px #0009,inset 0 1px #ffffff09}
-.page-head h1{font-size:clamp(22px,3vw,30px);letter-spacing:.3px;text-transform:uppercase}.page-head{border-bottom:1px solid #35434a;padding-bottom:14px;margin-bottom:19px}
-.hero-game{min-height:340px;border:1px solid #9b7945;background:linear-gradient(90deg,#080d11 2%,#080d11ed 45%,#080d1160),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600') center/cover}.hero-game h1{font-size:clamp(36px,5.2vw,62px);letter-spacing:-1.7px;text-transform:uppercase}.hero-game h1 span{color:#e4bd69;text-shadow:0 0 22px #d7a84b77}.eyebrow,.tag{border-radius:3px;color:#f0d79e;border-color:#927441;background:#332a1b}
-.stat-num{color:#f1d18a}.progress{background:#29373c}.progress span{background:linear-gradient(90deg,#9b7137,#f0d18c)}
-.messages,.cz-channel-feed{border-radius:5px;background:#090f13;border-color:#35464d}.bubble{border-radius:7px}.mine{background:linear-gradient(120deg,#76572b,#4d3a23);border-color:#b38c4d}
-.cz-news-card,.cz-library-card{border-radius:6px}.cz-news-card small,.cz-library-card em{color:#e4bd69}
-.bottom-nav{background:#0a1115f5!important;border-top:1px solid #4b5559!important}.bottom-nav button.active{color:#f0d18b!important;border-color:#a17a40!important}
-#ownerPage .panel{border-color:#927441}.toast{border-radius:5px}
-@media(max-width:1100px){.sidebar{width:215px}.main{margin-left:215px;padding-left:19px;padding-right:19px}}
-@media(max-width:700px){.sidebar{display:none}.main{margin:0;padding:0 13px 85px}.topbar{height:65px;gap:9px}.top-name{font-size:15px}.content{padding-top:16px}.hero-game{min-height:285px}.hero-game h1{font-size:36px}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:22px}.panel{padding:14px}.bottom-nav{overflow-x:auto;justify-content:flex-start;gap:4px}.bottom-nav button{min-width:60px;flex:1;padding:5px 4px;font-size:9px}}
+/* ================================================================
+   CHATZONE TACTICAL COMMAND — COMPLETE INTERFACE REDESIGN
+   Graphite / gunmetal / signal orange / field-olive visual language
+   ================================================================ */
+:root{--bg:#090d0e;--surface:#101719;--panel:#141d1e;--panel2:#1b2728;--line:#344143;--text:#f2f4ef;--muted:#98a5a2;--purple:#d9f36a;--pink:#ff765e;--cyan:#72d6c5;--green:#b9e85b;--shadow:0 24px 70px #000b;--signal:#d9f36a;--steel:#9eaaa6}
+html{scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 78% 0%,#d9f36a12,transparent 26%),radial-gradient(ellipse at 0% 85%,#ff765e0b,transparent 28%),linear-gradient(135deg,#080c0d,#0c1213 52%,#080c0d);color:var(--text);letter-spacing:.01em}
+.shell{max-width:1800px;margin:0 auto;background:transparent}
+.sidebar{width:258px;background:linear-gradient(180deg,#101718f7,#0a1011f7);border-right:1px solid #354142;box-shadow:18px 0 60px #0004;padding:23px 17px 18px;backdrop-filter:blur(20px)}
+.brand{height:58px;gap:12px;margin-bottom:28px;font-size:17px;letter-spacing:2.8px;font-weight:1000}
+.brand-mark{width:42px;height:42px;border-radius:9px;clip-path:polygon(14% 0,100% 0,100% 76%,78% 100%,0 100%,0 20%);background:linear-gradient(145deg,#e6ff83,#809b37);color:#10160d;box-shadow:0 0 30px #d9f36a35;font-size:15px;font-weight:1000;letter-spacing:-1px}
+.brand span:last-child{color:var(--signal)}.brand small{display:block;font-size:8px;letter-spacing:2px;color:#84918c;margin-top:2px}
+.nav-label{font-size:9px;letter-spacing:2.6px;color:#7f8d89;font-weight:900;margin:20px 10px 10px}
+.side-nav{gap:5px;overflow-y:auto;max-height:calc(100vh - 190px)}.side-nav button{min-height:43px;padding:10px 12px;border:1px solid transparent;border-radius:7px;background:transparent;color:#aebbb5;box-shadow:none;font-size:11px;font-weight:850;letter-spacing:.65px;text-align:left;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+.side-nav button .ico{width:25px;height:24px;display:grid;place-items:center;background:#1c2828;border:1px solid #354544;border-radius:5px;color:var(--signal);font-size:13px}
+.side-nav button:hover,.side-nav button.active{background:linear-gradient(90deg,#d9f36a1b,#d9f36a05);border-color:#d9f36a38;color:#f6f8f2;box-shadow:inset 3px 0 var(--signal),0 7px 22px #0003}
+.side-nav button.active .ico{background:var(--signal);color:#11180d;border-color:var(--signal)}
+.sidebar-bottom{border:1px solid #354344;background:linear-gradient(135deg,#1b2827,#101718);border-radius:10px;padding:13px;margin-top:20px}
+.main{min-width:0;margin-left:258px;padding:0;max-width:none}.topbar{height:82px;padding:12px 30px;background:#0b1112eF;border-bottom:1px solid #33403f;backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
+.welcome-small{font-size:9px;letter-spacing:2.2px;color:var(--signal);font-weight:950}.top-name{font-size:19px;font-weight:950;letter-spacing:1.2px;text-transform:uppercase}
+.search-wrap{max-width:460px;border:1px solid #354342;background:#111a1b;border-radius:7px}.search-wrap input{background:transparent;border:0;margin:0;font-size:12px}.search-icon{color:var(--signal)}
+.icon-btn,.top-profile{width:39px;height:39px;border-radius:8px;background:#182222;border:1px solid #3a4947;color:#dce7df;box-shadow:none}.top-profile{background:linear-gradient(140deg,#d9f36a,#78983b);color:#11180d;font-weight:1000}
+.content{padding:27px 30px 70px;max-width:1600px;margin:auto}
+.page-head{align-items:flex-end;margin-bottom:19px}.page-head h1{font-size:clamp(25px,3.5vw,40px);letter-spacing:-1.2px;font-weight:1000;text-transform:uppercase;margin:4px 0 5px}.page-head .muted{font-size:12px}
+.panel,.tile,.stat-card,.activity,.achievement,.game-item{background:linear-gradient(145deg,#182324 0%,#11191a 68%,#0e1516 100%);border:1px solid #354343;border-radius:10px;box-shadow:0 16px 42px #0006,inset 0 1px #ffffff08}
+.panel{padding:19px}.panel h2{font-size:12px;letter-spacing:1.5px;font-weight:950;text-transform:uppercase;color:#e7eee7;margin:0 0 14px}.muted{color:var(--muted)}
+button{position:relative;isolation:isolate;min-height:39px;padding:10px 16px;border:1px solid #e8ff9a;border-radius:6px;background:linear-gradient(115deg,#d9f36a,#a8ca4d);color:#11170b;font-size:10px;font-weight:1000;letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 0 #647d31,0 10px 22px #0005;transition:transform .16s,filter .16s,box-shadow .16s;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+button:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 6px 0 #647d31,0 14px 28px #0007}button:active{transform:translateY(2px);box-shadow:0 1px 0 #647d31}button:disabled{filter:grayscale(.6);opacity:.55;box-shadow:none;transform:none}
+button.secondary,.tabs button,.side-nav button,.bottom-nav button,.icon-btn,.cz-channel-list button,.cz-server{background:linear-gradient(145deg,#202c2c,#141c1d);border:1px solid #3b4a48;color:#d5dfd8;box-shadow:inset 0 1px #ffffff0c,0 5px 14px #0004;clip-path:none}
+button.secondary:hover,.tabs button:hover,.cz-channel-list button:hover,.cz-server:hover{border-color:#d9f36a;color:#f5ffd9;box-shadow:0 0 0 1px #d9f36a20,0 8px 22px #0006}
+button.danger{background:linear-gradient(120deg,#ff765e,#bb4b43);border-color:#ff9b87;color:white;box-shadow:0 4px 0 #71312d,0 10px 22px #0005}
+button.success{background:linear-gradient(120deg,#b8e75a,#6b9d3c);color:#10160d}
+input,textarea,select{background:#0c1314;border:1px solid #354544;border-radius:6px;color:#edf2eb;padding:12px 13px;font-size:12px}input:focus,textarea:focus,select:focus{border-color:var(--signal);box-shadow:0 0 0 3px #d9f36a17}
+label{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#bdc9c1;font-weight:850}
+.tag,.eyebrow{border:1px solid #72844a;background:#d9f36a12;color:#e5ff9a;border-radius:4px;padding:6px 9px;font-size:9px;letter-spacing:1.3px;font-weight:950}
+.hero-game{min-height:280px;border-radius:11px;border:1px solid #71834a;background:linear-gradient(90deg,#080e0ff5 0%,#0b1212dc 42%,#0b121255 100%),linear-gradient(135deg,#26332b,#101718 55%,#3a2924);position:relative;overflow:hidden;display:flex;align-items:center;padding:30px;isolation:isolate}
+.hero-game:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 0 44%,#d9f36a0c 44.2% 44.5%,transparent 44.7%),repeating-linear-gradient(135deg,transparent 0 34px,#ffffff05 35px 36px);mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-game:after{content:"CZ / 01";position:absolute;right:5%;bottom:-32px;font-size:clamp(70px,12vw,160px);font-weight:1000;letter-spacing:-10px;color:#ffffff08;z-index:-1}
+.hero-copy{max-width:620px}.hero-game h1{font-size:clamp(34px,5vw,58px);line-height:.98;letter-spacing:-2px;font-weight:1000;text-transform:uppercase;margin:15px 0}.hero-game h1 span{color:var(--signal);text-shadow:0 0 28px #d9f36a44}.hero-game p{max-width:450px;color:#bdc9c2;font-size:13px}
+.stats-grid{gap:10px}.stat-card{border-radius:8px;padding:16px;border-left:3px solid var(--signal)}.stat-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#93a09a;font-weight:900}.stat-num{font-size:29px;font-weight:1000;letter-spacing:-1px;color:#f3f7ee}
+.dashboard-grid{gap:16px}.lower-grid{gap:16px}.activity,.achievement{border-radius:7px;background:#111a1b}.activity .symbol{color:var(--signal)}
+.profile-card{background:#0d1516;border:1px solid #344442;border-radius:8px;padding:12px}.avatar,.mini-avatar{border-radius:8px;background:linear-gradient(140deg,#d9f36a,#73943c);color:#10160d;font-weight:1000}
+.progress,.xp-progress-track{height:7px;border-radius:2px;background:#263333;overflow:hidden}.progress span,.xp-progress-track span{background:linear-gradient(90deg,#d9f36a,#73d2bc);box-shadow:0 0 15px #d9f36a55}
+.game-item{background:#0f1718;border-radius:7px}.game-thumb{border-radius:6px;background:#24312d}
+.tabs{gap:7px}.tabs button{border-radius:5px;font-size:10px}.tabs button.active{background:var(--signal);color:#10160d;border-color:var(--signal)}
+.cz-arena-panel,.cz-game-shell{border-radius:10px;border-color:#71834a}.cz-mini-card{border-radius:8px;background:linear-gradient(145deg,#1c2927,#0b1213);border-color:#3c4b45}.cz-mini-card:hover{border-color:var(--signal);box-shadow:0 18px 35px #0009,0 0 26px #d9f36a1b}.cz-mini-card h3{letter-spacing:1.1px}.cz-game-shell{background:linear-gradient(145deg,#172321,#080e0f);box-shadow:0 0 50px #d9f36a18,0 25px 80px #000c}.cz-game-hud{background:#1b2927;border-color:#52634a}.cz-game-hud strong{color:#e7ff9a}#czGameCanvas{border-color:#63794a}
+.cz-comms-layout{gap:12px}.cz-channel-rail,.cz-channel-main,.cz-members{border-radius:8px}.cz-channel-list button.active{background:#d9f36a;color:#10160d;border-color:#e9ffab}
+.cz-news-hero{background:linear-gradient(110deg,#182522,#11191a);border-color:#4d6241;border-radius:9px}.cz-news-orb{background:linear-gradient(145deg,#e6ff89,#92b74b);color:#10160d;border-radius:10px;transform:rotate(4deg)}.cz-news-card{background:linear-gradient(145deg,#192526,#101718);border:1px solid #394845;border-radius:8px}.cz-news-card:hover{border-color:var(--signal)}
+.cz-depot-hero,.revenue-hero{background:linear-gradient(110deg,#182523,#101718);border-color:#596d43;border-radius:9px}.cz-library-card{border-radius:8px;background:linear-gradient(145deg,#1b2927,#101718);border:1px solid #3b4a43}.cz-library-card:hover{border-color:var(--signal)}
+.cz-price-card,.store-item{border-radius:8px;background:#121c1d;border-color:#3a4944}.featured-price{border-color:#d9f36a;box-shadow:0 0 0 1px #d9f36a22,0 16px 35px #0007}.cz-price{color:#e5ff9a}
+.toast{border:1px solid #d9f36a;background:#17211d;color:#f4ffe2;border-radius:7px;box-shadow:0 18px 55px #000b}
+.auth-wrap .panel{max-width:440px;border:1px solid #3b4a45;border-radius:10px;background:linear-gradient(145deg,#192423,#101718);box-shadow:0 25px 80px #000a}.auth-title{text-transform:uppercase;letter-spacing:1.3px}.hero-mark{background:linear-gradient(145deg,#e4ff82,#809c3b);color:#11170d;border-radius:8px}
+#setup{max-width:760px;margin:20px auto;border-radius:10px}
+.cz-feature-banner{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:25px 30px;border:1px solid #526442;border-radius:10px;background:linear-gradient(110deg,#192522,#101718);margin-bottom:16px;overflow:hidden;position:relative}.cz-feature-banner h2{font-size:clamp(23px,4vw,36px);line-height:1.02;letter-spacing:-1px;margin:12px 0;text-transform:uppercase}.cz-banner-mark{width:108px;height:108px;flex:0 0 108px;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#e5ff8b,#78973b);color:#11170c;font-weight:1000;font-size:20px;line-height:1.1;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);box-shadow:0 0 40px #d9f36a30}
+.cz-tourney-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cz-event-card{padding:14px}.cz-event-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.cz-event-state{font-size:8px;letter-spacing:1px;color:#d9f36a;font-weight:900}.cz-event-art{height:130px;margin:13px 0;border-radius:7px;display:grid;place-items:center;font-size:54px;color:#eaffac;text-shadow:0 0 24px currentColor}.art-fire{background:radial-gradient(circle at 50% 55%,#b14d32,#301e1a 60%,#111819)}.art-ball{background:radial-gradient(circle at 50% 55%,#8c9d4a,#263328 55%,#111819)}.art-royal{background:radial-gradient(circle at 50% 55%,#7760a4,#29243d 55%,#111819)}.cz-event-card h2{margin:8px 0}.cz-event-meta{display:grid;grid-template-columns:1fr auto;gap:7px;padding:12px 0;margin:10px 0;border-top:1px solid #354442;border-bottom:1px solid #354442;font-size:9px;color:#95a39d}.cz-event-meta b{color:#e9f0e7;text-align:right}.cz-event-card button{width:100%}
+.cz-creator-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.cz-tool-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #344240}.cz-tool-row:last-child{border:0}.cz-tool-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;background:#d9f36a14;border:1px solid #71854b;border-radius:6px;color:#e5ff9a;font-size:17px}.cz-tool-row b{font-size:10px;letter-spacing:1px}.cz-tool-row p{font-size:11px;margin:5px 0 9px}.cz-tool-row button{min-height:30px;padding:7px 10px;font-size:8px}
+#ownerPage .page-head .tag{background:#d9f36a;color:#10160d}
+.bottom-nav{background:#0c1314f5;border-top:1px solid #354442;backdrop-filter:blur(18px)}
+.bottom-nav button{border:0;border-radius:0;background:transparent;box-shadow:none;color:#aab8b0;clip-path:none;font-size:9px;letter-spacing:.4px}.bottom-nav button.active{color:#eaffaa;background:#d9f36a12}
+@media(max-width:1050px){.sidebar{width:225px}.main{margin-left:225px}.content{padding:22px 20px 65px}.topbar{padding:10px 20px}.cz-tourney-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sidebar{width:100%;height:auto;position:relative;inset:auto;padding:12px 14px;border-right:0;border-bottom:1px solid #354442;overflow:visible}.main{margin-left:0}.brand{margin:0;height:40px}.nav-label,.sidebar-bottom{display:none}.side-nav{display:flex;overflow-x:auto;gap:6px;padding:10px 0 2px}.side-nav button{flex:0 0 auto;min-height:36px;padding:7px 10px;font-size:9px}.side-nav button .ico{display:none}.main{width:100%}.topbar{height:auto;min-height:65px;padding:10px 13px;gap:8px;flex-wrap:wrap}.topbar>div:first-child{min-width:130px}.top-name{font-size:15px}.search-wrap{order:3;flex:1 0 100%;max-width:none}.top-actions{margin-left:auto}.content{padding:15px 12px 90px}.hero-game{min-height:245px;padding:20px}.hero-game h1{font-size:35px}.dashboard-grid,.lower-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cz-comms-layout{grid-template-columns:1fr}.cz-channel-rail{display:none}.cz-tourney-grid{grid-template-columns:1fr}.cz-creator-layout{grid-template-columns:1fr}.cz-feature-banner{padding:18px}.cz-banner-mark{width:76px;height:76px;flex-basis:76px;font-size:15px}.page-head{align-items:flex-start;flex-wrap:wrap}.page-head h1{font-size:27px}.bottom-nav{display:flex;overflow-x:auto;justify-content:flex-start}.bottom-nav button{min-width:62px;flex:0 0 auto;padding:7px 5px}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.top-actions{gap:5px}.icon-btn,.top-profile{width:34px;height:34px}.hero-game h1{font-size:30px}.cz-feature-banner h2{font-size:22px}.cz-event-top{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
 </head>
 <body>
 <div class="shell">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">◈</div><div>CHAT<span>ZONE</span></div></div>
- <div class="nav-label">WORKSPACE</div>
+ <div class="brand"><div class="brand-mark">CZ</div><div>CHAT<span>ZONE</span><small>TACTICAL NETWORK</small></div></div>
+ <div class="nav-label">COMMAND</div>
  <nav class="side-nav">
   <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
-  <button data-page="games"><span class="ico">🎮</span>Playground</button>
-  <button data-page="challenges"><span class="ico">⚡</span>Quests</button>
+  <button data-page="games"><span class="ico">▣</span>Game Hub</button>
+  <button data-page="challenges"><span class="ico">✦</span>Missions</button>
   <button data-page="leaderboard"><span class="ico">🏆</span>Rankings</button>
   <button data-page="friends"><span class="ico">♧</span>Friends</button>
   <button data-page="community"><span class="ico">🌐</span>Community</button>
-  <button data-page="comms"><span class="ico">🎧</span>Squad HQ</button>
-  <button data-page="market"><span class="ico">🕹️</span>Game Depot</button>
-  <button data-page="monetization"><span class="ico">💎</span>Premium & Store</button>
-  <button data-page="tournaments"><span class="ico">🏆</span>Tournaments</button>
-  <button data-page="creator"><span class="ico">🎥</span>Creator Studio</button>
-  <button type="button" id="newsNavButton"><span class="ico">🎬</span>Movies & Gaming News</button>
-  <button data-page="owner" class="hidden"><span class="ico">📊</span>Owner Revenue</button>
-  <button data-page="chats"><span class="ico">▣</span>Messages</button>
+  <button data-page="comms"><span class="ico">◉</span>Squad HQ</button>
+  <button data-page="tournaments"><span class="ico">♜</span>Tournaments</button>
+  <button data-page="creator"><span class="ico">✎</span>Creator Studio</button>
+  <button data-page="market"><span class="ico">▤</span>Marketplace</button>
+  <button data-page="monetization"><span class="ico">◇</span>Premium & Store</button>
+  <button type="button" id="newsNavButton"><span class="ico">▧</span>News & Movies</button>
+  <button data-page="owner" class="hidden"><span class="ico">⌘</span>Owner Control</button>
+  <button data-page="chats"><span class="ico">▰</span>Messages</button>
   <button data-page="settings"><span class="ico">⚙</span>Settings</button>
  </nav>
  <div class="sidebar-bottom">
@@ -384,11 +422,11 @@ input,textarea,select{border-radius:5px;background:linear-gradient(145deg,#111c2
 <!-- APP -->
 <section id="app" class="hidden">
  <section id="dashboardPage" class="app-page">
-  <div class="page-head"><div><div class="welcome-small">PLAYER OVERVIEW</div><h1>Your Dashboard</h1><div class="muted">Your gaming universe, all in one place.</div></div><button class="small" id="dashboardPlay">＋ Find a squad</button></div>
+  <div class="page-head"><div><div class="welcome-small">COMMAND OVERVIEW / PLAYER 01</div><h1>OPERATIONS CENTER</h1><div class="muted">Your squad, games, missions and community intelligence.</div></div><button class="small" id="dashboardPlay">＋ Find a squad</button></div>
   <div class="dashboard-grid">
    <div>
     <div class="panel hero-game">
-     <div class="hero-copy"><span class="eyebrow">FEATURED GAME · COMMUNITY PICK</span><h1>NEXUS <span>FRONTIER</span></h1><p>Unite, fight and conquer. The frontier is calling.</p><div class="btn-row"><button id="launchGame">▶ LAUNCH GAME</button><button class="secondary" id="saveFeatured">☆ Save game</button></div></div>
+     <div class="hero-copy"><span class="eyebrow">LIVE OPERATIONS · FEATURED ARENA</span><h1>ENTER THE <span>COMBAT ZONE</span></h1><p>Build your fireteam. Track your progress. Own the next mission.</p><div class="btn-row"><button id="launchGame">▶ LAUNCH GAME</button><button class="secondary" id="saveFeatured">☆ Save game</button></div></div>
     </div>
     <div class="stats-grid">
      <div class="stat-card"><div class="stat-label">Player level</div><div class="stat-num" id="level">1</div></div>
@@ -525,23 +563,23 @@ input,textarea,select{border-radius:5px;background:linear-gradient(145deg,#111c2
   </div>
  </section>
  <section id="tournamentsPage" class="app-page hidden">
-  <div class="page-head"><div><div class="welcome-small">COMPETE • CLIMB • CLAIM GLORY</div><h1>Tournament Command</h1><div class="muted">Discover competitions, organise your squad and track results.</div></div><span class="tag">TOURNAMENTS</span></div>
-  <div class="section-grid">
-   <div class="tile"><strong>🏆 Community tournaments</strong><p class="muted">Tournament discovery and registration are being prepared. No entry fees or payments are collected.</p><span class="tag">COMING SOON</span></div>
-   <div class="tile"><strong>🛡️ Team brackets</strong><p class="muted">Bracket management, match reporting and team progression will be added here.</p><span class="tag">IN DEVELOPMENT</span></div>
-   <div class="tile"><strong>📊 Match results</strong><p class="muted">Verified scores and player standings will appear when tournament services are connected.</p><span class="tag">PLANNED</span></div>
-  </div>
+  <div class="page-head"><div><div class="welcome-small">COMPETITIVE OPERATIONS</div><h1>TOURNAMENT COMMAND</h1><div class="muted">Discover competitions, assemble your roster and prepare for the next match.</div></div><span class="tag">BETA / EVENT HUB</span></div>
+  <div class="cz-feature-banner cz-tourney-banner"><div><span class="eyebrow">GLOBAL COMPETITION NETWORK</span><h2>PLAY FOR THE MOMENT.<br>COMPETE FOR THE LEGACY.</h2><p class="muted">Tournament discovery is live as a preview. Online brackets, verified results and prize handling need a trusted event backend.</p></div><div class="cz-banner-mark">CUP<br>01</div></div>
+  <div class="cz-tourney-grid">
+   <article class="panel cz-event-card"><div class="cz-event-top"><span class="tag">COMMUNITY EVENT</span><span class="cz-event-state">REGISTRATION PREVIEW</span></div><div class="cz-event-art art-fire">⚔</div><h2>TACTICAL SHOWDOWN</h2><p class="muted">Team-based action · Open roster</p><div class="cz-event-meta"><span>TEAM FORMAT</span><b>5 vs 5</b><span>ENTRY</span><b>COMING SOON</b></div><button type="button" class="secondary cz-local-register" data-event="Tactical Showdown">REGISTER INTEREST</button></article>
+   <article class="panel cz-event-card"><div class="cz-event-top"><span class="tag">COMMUNITY EVENT</span><span class="cz-event-state">REGISTRATION PREVIEW</span></div><div class="cz-event-art art-ball">◎</div><h2>FOOTBALL ELITE CUP</h2><p class="muted">Football esports · Solo bracket</p><div class="cz-event-meta"><span>FORMAT</span><b>1 vs 1</b><span>ENTRY</span><b>COMING SOON</b></div><button type="button" class="secondary cz-local-register" data-event="Football Elite Cup">REGISTER INTEREST</button></article>
+   <article class="panel cz-event-card"><div class="cz-event-top"><span class="tag">COMMUNITY EVENT</span><span class="cz-event-state">REGISTRATION PREVIEW</span></div><div class="cz-event-art art-royal">✦</div><h2>CREATOR CLASH</h2><p class="muted">Creator showcase · Highlights challenge</p><div class="cz-event-meta"><span>FORMAT</span><b>CREATOR</b><span>ENTRY</span><b>FREE PREVIEW</b></div><button type="button" class="secondary cz-local-register" data-event="Creator Clash">REGISTER INTEREST</button></article>
+  </div><p class="muted" id="czTournamentStatus">Interest registrations are saved only in this browser preview. No official tournament entry or prize is created yet.</p>
  </section>
  <section id="creatorPage" class="app-page hidden">
-  <div class="page-head"><div><div class="welcome-small">BUILD YOUR GAMING BRAND</div><h1>Creator Studio</h1><div class="muted">A future workspace for gaming creators, coaches and community organisers.</div></div><span class="tag">CREATOR TOOLS</span></div>
-  <div class="section-grid">
-   <div class="tile"><strong>🎬 Publish content</strong><p class="muted">Plan clips, guides, reviews and gaming updates. Publishing tools are not connected yet.</p><span class="tag">COMING SOON</span></div>
-   <div class="tile"><strong>🎯 Offer coaching</strong><p class="muted">Create coaching profiles and offer sessions once creator verification and payments are ready.</p><span class="tag">COMING SOON</span></div>
-   <div class="tile"><strong>📈 Creator analytics</strong><p class="muted">Track views, audience growth and marketplace performance after the creator backend is built.</p><span class="tag">PLANNED</span></div>
-  </div>
+  <div class="page-head"><div><div class="welcome-small">CREATOR OPERATIONS</div><h1>CREATOR STUDIO</h1><div class="muted">Build your gaming identity, prepare content and submit game listings you have rights to share.</div></div><span class="tag">CREATOR BETA</span></div>
+  <div class="cz-feature-banner cz-creator-banner"><div><span class="eyebrow">MAKE YOUR PLAY VISIBLE</span><h2>YOUR CONTENT.<br>YOUR COMMUNITY.</h2><p class="muted">Prepare a creator profile and content draft. Publishing and analytics sync will be enabled with the creator backend.</p></div><div class="cz-banner-mark">ST<br>01</div></div>
+  <div class="cz-creator-layout"><div class="panel"><h2>CREATE A CONTENT DRAFT</h2><label>Post title</label><input id="czCreatorTitle" maxlength="90" placeholder="e.g. My ranked comeback highlights"><label>Content type</label><select id="czCreatorType"><option>Gameplay highlight</option><option>Guide / tutorial</option><option>Live stream announcement</option><option>Team recruitment</option><option>Game review</option></select><label>Content description</label><textarea id="czCreatorDesc" maxlength="700" placeholder="Tell the community what this content is about..."></textarea><label>Public content link (optional)</label><input id="czCreatorUrl" type="url" placeholder="https://..."><button id="czSaveCreatorDraft">SAVE LOCAL DRAFT</button><p class="muted" id="czCreatorStatus">Drafts are stored on this device only until creator publishing is connected.</p></div>
+   <div class="panel"><h2>CREATOR TOOLKIT</h2><div class="cz-tool-row"><span class="cz-tool-icon">▣</span><div><b>GAME LISTING</b><p class="muted">Submit an authorized game listing in Game Depot. Publishing fees remain disabled.</p><button type="button" class="secondary small" data-page="market">OPEN MARKETPLACE</button></div></div><div class="cz-tool-row"><span class="cz-tool-icon">◉</span><div><b>COMMUNITY REACH</b><p class="muted">Share updates with your community and connect with other players.</p><button type="button" class="secondary small" data-page="community">OPEN COMMUNITY</button></div></div><div class="cz-tool-row"><span class="cz-tool-icon">▧</span><div><b>NEWS & DISCOVERY</b><p class="muted">Follow gaming headlines and entertainment updates.</p><button type="button" class="secondary small" id="czCreatorNews">OPEN NEWS FEED</button></div></div><div class="cz-tool-row"><span class="cz-tool-icon">◇</span><div><b>MONETIZATION</b><p class="muted">Creator payouts and paid promotions will wait for verified payment setup.</p><span class="tag">PAYMENTS COMING SOON</span></div></div></div></div>
+  <div class="panel" style="margin-top:16px"><h2>YOUR SAVED DRAFTS</h2><div id="czCreatorDraftList" class="muted">No local drafts saved on this device yet.</div></div>
  </section>
  <section id="ownerPage" class="app-page hidden">
-  <div class="page-head"><div><div class="welcome-small">PRIVATE CONTROL ROOM</div><h1>Owner Revenue Dashboard</h1><div class="muted">Visible only to the configured website owner account.</div></div><span class="tag">OWNER ONLY</span></div>
+  <div class="page-head"><div><div class="welcome-small">PRIVATE CONTROL ROOM</div><h1>Owner Revenue Dashboard</h1><div class="muted">Private control room. Owner access activates after your Firebase UID is verified and configured.</div></div><span class="tag">OWNER ONLY</span></div>
   <div class="panel" id="ownerSetupNotice"><h2>🔐 Owner access needs setup</h2><p class="muted">This dashboard is locked until your Firebase Authentication UID is added to the owner configuration and protected by database rules. A hidden button or browser-only check is not sufficient security.</p><p class="muted">No revenue figures are displayed until real payment records are verified by the payment server.</p></div>
   <div id="ownerDashboardData" class="hidden"><div class="stats-grid"><div class="stat-card"><div class="stat-label">Verified revenue</div><div class="stat-num" id="czRevenue">—</div></div><div class="stat-card"><div class="stat-label">Premium members</div><div class="stat-num" id="czPremiumCount">0</div></div><div class="stat-card"><div class="stat-label">Advertisers</div><div class="stat-num" id="czAdvertiserCount">0</div></div><div class="stat-card"><div class="stat-label">Sponsored events</div><div class="stat-num" id="czSponsorCount">0</div></div></div><div class="panel" style="margin-top:14px"><h2>Incoming business requests</h2><div id="czOwnerRequests" class="muted">No requests loaded.</div></div><div class="panel" style="margin-top:14px"><h2>Payment and subscription activity</h2><div id="czOwnerPayments" class="muted">No verified payments loaded.</div></div></div>
  </section>
@@ -577,7 +615,7 @@ input,textarea,select{border-radius:5px;background:linear-gradient(145deg,#111c2
 </main>
 </div>
 <nav class="bottom-nav" id="mobileNav">
- <button class="active" data-page="dashboard"><span>⌂</span>Home</button><button data-page="chats"><span>▣</span>Chats</button><button data-page="friends"><span>♧</span>Friends</button><button data-page="community"><span>🌐</span>Feed</button><button data-page="games"><span>🎮</span>Games</button><button data-page="comms"><span>🎧</span>Squad</button><button data-page="market"><span>🕹️</span>Depot</button><button data-page="settings"><span>⚙</span>Settings</button>
+ <button class="active" data-page="dashboard"><span>⌂</span>Home</button><button data-page="chats"><span>▣</span>Chats</button><button data-page="friends"><span>♧</span>Friends</button><button data-page="community"><span>🌐</span>Feed</button><button data-page="games"><span>🎮</span>Games</button><button data-page="comms"><span>🎧</span>Squad</button><button data-page="market"><span>▤</span>Depot</button><button data-page="tournaments"><span>♜</span>Events</button><button data-page="creator"><span>✎</span>Create</button><button data-page="settings"><span>⚙</span>Settings</button>
 </nav>
 </div>
 <div id="toast" class="toast hidden" role="status"></div>
@@ -599,8 +637,7 @@ const firebaseConfig={
 };
 // SECURITY SETUP: set this to the owner's Firebase Authentication UID after deployment.
 // Keep owner authorization in Firebase rules / server claims too; this client check is only UI gating.
-// Owner UID currently retained from your existing project configuration. Verify it using Settings > COPY FIREBASE OWNER ID before changing it.
-const CHATZONE_OWNER_UID="bdEHxLKz9PVzHPtemEhIaWdBjw23";
+const CHATZONE_OWNER_UID="SET_OWNER_UID_AFTER_VERIFYING_YOUR_ACCOUNT";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id),path=(...p)=>ref(db,p.join("/"));
 let user=null,profile=null,friend=null,friendProfile=null,currentChat=null,chatStop=null,typingStop=null,callWatchStop=null,callStop=[],rtc=null,localStream=null,activeCallId=null,typingTimer=null;
@@ -620,7 +657,7 @@ function page(id){
  if(id==="app")showAppPage(lastPage);
 }
 function showAppPage(id){
- const map={dashboard:"dashboardPage",chats:"chatsPage",friends:"friendsPage",games:"gamesPage",challenges:"challengesPage",leaderboard:"leaderboardPage",community:"communityPage",comms:"commsPage",market:"marketPage",monetization:"monetizationPage",owner:"ownerPage",tournaments:"tournamentsPage",creator:"creatorPage"};
+ const map={dashboard:"dashboardPage",chats:"chatsPage",friends:"friendsPage",games:"gamesPage",challenges:"challengesPage",leaderboard:"leaderboardPage",community:"communityPage",comms:"commsPage",market:"marketPage",monetization:"monetizationPage",tournaments:"tournamentsPage",creator:"creatorPage",owner:"ownerPage"};
  if(id==="owner"&&(!user||!CHATZONE_OWNER_UID||user.uid!==CHATZONE_OWNER_UID)){notify("Owner dashboard is locked until owner security is configured.");id="dashboard";}
  Object.values(map).forEach(x=>show(x,false));show(map[id]||map.dashboard,true);
  lastPage=id;
@@ -884,6 +921,18 @@ $("openNews").onclick=()=>{page("newsPage");loadNews("movies")};$("refreshNews")
   if(/Android/i.test(navigator.userAgent)){window.location.href=intent}
   else{window.open(store,"_blank","noopener")}
  }));
+})();
+
+/* Local-preview interactions for the new Tournament and Creator Studio areas. */
+(()=>{
+ const readDrafts=()=>{try{return JSON.parse(localStorage.getItem("czCreatorDraftsV1")||"[]")}catch{return []}};
+ const renderDrafts=()=>{const out=$("czCreatorDraftList");if(!out)return;const drafts=readDrafts();out.replaceChildren();if(!drafts.length){out.textContent="No local drafts saved on this device yet.";return}drafts.forEach(d=>{const card=document.createElement("div");card.className="tile";const title=document.createElement("strong");title.textContent=d.title;const meta=document.createElement("p");meta.className="muted";meta.textContent=d.type+" · "+new Date(d.savedAt).toLocaleString();const desc=document.createElement("p");desc.textContent=d.description;card.append(title,meta,desc);if(d.url){const a=document.createElement("a");a.href=d.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="OPEN CONTENT LINK ↗";card.append(a)}out.append(card)})};
+ $("czSaveCreatorDraft")?.addEventListener("click",()=>{const title=clean($("czCreatorTitle")?.value),description=clean($("czCreatorDesc")?.value),url=clean($("czCreatorUrl")?.value),type=$("czCreatorType")?.value||"Content";if(!title||!description){say("czCreatorStatus","Add a title and description before saving.");return}if(url&&!/^https:\/\//i.test(url)){say("czCreatorStatus","Use a secure https:// link, or leave the link blank.");return}const drafts=readDrafts();drafts.unshift({title,description,url,type,savedAt:Date.now()});try{localStorage.setItem("czCreatorDraftsV1",JSON.stringify(drafts.slice(0,30)));say("czCreatorStatus","Draft saved on this device. It has not been published.");$("czCreatorTitle").value="";$("czCreatorDesc").value="";$("czCreatorUrl").value="";renderDrafts()}catch(e){say("czCreatorStatus","This browser could not save the draft. Check device storage.")}});
+ document.querySelectorAll(".cz-local-register").forEach(b=>b.addEventListener("click",()=>{const key="czTournamentInterestV1";let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||"[]")}catch{}if(!entries.includes(b.dataset.event)){entries.push(b.dataset.event);try{localStorage.setItem(key,JSON.stringify(entries))}catch{}}say("czTournamentStatus","Interest saved on this device for: "+b.dataset.event+". This is not an official registration.");b.textContent="INTEREST SAVED";b.disabled=true}));
+ $("czCreatorNews")?.addEventListener("click",()=>{$("newsNavButton")?.click()});
+ document.querySelectorAll('[data-page="tournaments"],[data-page="creator"]').forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+ document.querySelectorAll('[data-page="market"],[data-page="community"]').forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+ renderDrafts();
 })();
 
 /* Initial unauthenticated view */
