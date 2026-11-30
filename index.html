@@ -286,6 +286,34 @@ button{border-radius:5px;text-transform:uppercase;letter-spacing:.55px;backgroun
 .cz-comms-layout{display:grid;grid-template-columns:190px minmax(0,1fr) 190px;gap:12px}.cz-channel-rail,.cz-members,.cz-channel-main{min-width:0}.cz-server,.cz-channel-list button{width:100%;display:block;text-align:left;margin:6px 0;background:#111a1f;color:#b9c4c5;border:1px solid #35434a;box-shadow:none}.cz-server.active,.cz-channel-list button.active{border-color:#d7a84b;color:#f3dca9;background:#352d20}.cz-channel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #34434a;padding-bottom:12px}.cz-channel-head h2{margin:4px 0}.cz-channel-list{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.cz-channel-list button{width:auto;margin:0;padding:8px 10px}.cz-channel-feed{min-height:210px;max-height:360px;overflow:auto;border:1px solid #2e3d43;background:#0b1216;padding:12px;border-radius:5px}.cz-message{padding:10px;border-bottom:1px solid #29363b}.cz-message b{color:#e1b75f;font-size:11px;letter-spacing:.8px}.cz-message p{margin:6px 0}.cz-message small{color:#809094;font-size:9px}.cz-channel-compose{display:flex;gap:8px;margin-top:10px}.cz-channel-compose input{margin:0}.cz-member{padding:9px 0;color:#c6cecc}.cz-member i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d7a84b;margin-right:8px;box-shadow:0 0 10px #d7a84b}.cz-depot-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(105deg,#202d31,#10171b 65%,#352a1c);border-color:#80643b}.cz-depot-hero h2{font-size:clamp(22px,4vw,36px);letter-spacing:1px;margin:8px 0}.cz-depot-emblem{width:90px;height:90px;display:grid;place-items:center;flex:0 0 90px;border:3px solid #d7a84b;color:#e6c47d;font-size:30px;font-weight:1000;transform:skew(-7deg);box-shadow:0 0 35px #d7a84b22}.cz-library-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.cz-library-card{min-width:0;text-decoration:none;color:#f1f4f1;padding:12px;border:1px solid #3b4a50;border-radius:6px;background:linear-gradient(145deg,#1b292f,#0d1519);display:flex;flex-direction:column;gap:7px;transition:.2s}.cz-library-card:hover{border-color:#d7a84b;transform:translateY(-3px)}.cz-library-art{height:100px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#35434a,#171f23);border-bottom:2px solid #9c7842}.cz-library-card span{font-size:11px;color:#9ba9aa}.cz-library-card em{font-style:normal;font-size:10px;color:#e3c47e;font-weight:900;margin-top:7px}.cz-publish-panel{border-color:#8a7049}.cz-publish-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.cz-rights{display:flex;align-items:center;gap:8px;color:#d4dbd9}.cz-rights input{width:auto}.cz-publish-panel button{margin-top:12px}
 @media(max-width:950px){.cz-comms-layout{grid-template-columns:1fr}.cz-channel-rail{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cz-channel-rail h2{width:100%}.cz-server{width:auto}.cz-members{display:none}.cz-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cz-publish-grid{grid-template-columns:1fr}.cz-channel-compose{flex-direction:column}.cz-depot-emblem{width:65px;height:65px;flex-basis:65px}.cz-library-art{height:80px}}
+
+
+/* CHATZONE NEXUS — COMPLETE TACTICAL UI POLISH */
+:root{--bg:#080d11;--surface:#11191e;--panel:#172127;--panel2:#202d33;--line:#3b4b51;--purple:#d7a84b;--pink:#d85b43;--cyan:#91aeb2;--green:#d7a84b;--shadow:0 20px 55px #000b}
+body{background:radial-gradient(ellipse at 78% -8%,#b68a3b20,transparent 32%),radial-gradient(ellipse at 0% 78%,#49636c20,transparent 34%),linear-gradient(135deg,#070c10,#10191e 58%,#080d11);color:#f3f5f2}
+.sidebar{width:248px;padding:23px 16px;background:linear-gradient(180deg,#121c22f7,#080e12fa);border-right:1px solid #45545a;box-shadow:12px 0 45px #0004}
+.brand{font-size:21px;letter-spacing:1.4px}.brand-mark{width:42px;height:42px;border-radius:6px;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
+.nav-label{color:#a18b61;letter-spacing:2px}.side-nav{gap:7px}.side-nav button{min-height:43px;border-radius:5px;font-size:12px;letter-spacing:.35px;text-transform:uppercase}
+.side-nav button.active,.side-nav button:hover{background:linear-gradient(90deg,#d7a84b27,#d7a84b05);border-color:#b48b4b77;box-shadow:inset 3px 0 #d7a84b,0 8px 22px #0004}
+.main{margin-left:248px;padding:0 30px 55px}.topbar{height:78px;background:#0b1216ed;border-bottom:1px solid #435158}.top-name{letter-spacing:.7px;text-transform:uppercase}.search-wrap input{border-radius:5px;background:#101a1f}.content{padding-top:25px}
+button{border-radius:5px;min-height:39px;padding:10px 15px;text-transform:uppercase;letter-spacing:.65px;font-size:11px;font-weight:900;background:linear-gradient(115deg,#e4bd69,#9b7137);border:1px solid #f0d18c;color:#151a1c;box-shadow:0 4px 0 #584326,0 10px 24px #0007;transition:transform .16s,filter .16s,box-shadow .16s}
+button:hover{filter:brightness(1.13);transform:translateY(-2px);box-shadow:0 6px 0 #584326,0 15px 30px #0009}
+button:active{transform:translateY(1px);box-shadow:0 1px 0 #584326}button:disabled{filter:grayscale(.65);opacity:.5;transform:none;box-shadow:none}
+button.secondary,.tabs button,.side-nav button,.bottom-nav button,.icon-btn,.top-profile{background:linear-gradient(145deg,#27353b,#121c21);border:1px solid #48585f;color:#e6ece9;box-shadow:inset 0 1px #ffffff12,0 6px 18px #0006}
+button.secondary:hover,.tabs button:hover,.icon-btn:hover{border-color:#d7a84b;color:#f4dfad}
+button.success{background:linear-gradient(120deg,#4bbaa0,#176b60);color:#061512;border-color:#79d6c0}button.danger{background:linear-gradient(120deg,#c94f3d,#772e2c);color:#fff;border-color:#d46c55}
+input,textarea,select{border-radius:5px;background:linear-gradient(145deg,#111c21,#0a1115);border-color:#35474e;color:#f4f5f1}input:focus,textarea:focus,select:focus{border-color:#d7a84b;box-shadow:0 0 0 3px #d7a84b20}
+.panel,.tile,.stat-card,.activity,.achievement,.game-item{border-radius:7px;background:linear-gradient(145deg,#1a282e,#0c151a);border:1px solid #3b4c53;box-shadow:0 18px 45px #0009,inset 0 1px #ffffff09}
+.page-head h1{font-size:clamp(22px,3vw,30px);letter-spacing:.3px;text-transform:uppercase}.page-head{border-bottom:1px solid #35434a;padding-bottom:14px;margin-bottom:19px}
+.hero-game{min-height:340px;border:1px solid #9b7945;background:linear-gradient(90deg,#080d11 2%,#080d11ed 45%,#080d1160),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600') center/cover}.hero-game h1{font-size:clamp(36px,5.2vw,62px);letter-spacing:-1.7px;text-transform:uppercase}.hero-game h1 span{color:#e4bd69;text-shadow:0 0 22px #d7a84b77}.eyebrow,.tag{border-radius:3px;color:#f0d79e;border-color:#927441;background:#332a1b}
+.stat-num{color:#f1d18a}.progress{background:#29373c}.progress span{background:linear-gradient(90deg,#9b7137,#f0d18c)}
+.messages,.cz-channel-feed{border-radius:5px;background:#090f13;border-color:#35464d}.bubble{border-radius:7px}.mine{background:linear-gradient(120deg,#76572b,#4d3a23);border-color:#b38c4d}
+.cz-news-card,.cz-library-card{border-radius:6px}.cz-news-card small,.cz-library-card em{color:#e4bd69}
+.bottom-nav{background:#0a1115f5!important;border-top:1px solid #4b5559!important}.bottom-nav button.active{color:#f0d18b!important;border-color:#a17a40!important}
+#ownerPage .panel{border-color:#927441}.toast{border-radius:5px}
+@media(max-width:1100px){.sidebar{width:215px}.main{margin-left:215px;padding-left:19px;padding-right:19px}}
+@media(max-width:700px){.sidebar{display:none}.main{margin:0;padding:0 13px 85px}.topbar{height:65px;gap:9px}.top-name{font-size:15px}.content{padding-top:16px}.hero-game{min-height:285px}.hero-game h1{font-size:36px}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:22px}.panel{padding:14px}.bottom-nav{overflow-x:auto;justify-content:flex-start;gap:4px}.bottom-nav button{min-width:60px;flex:1;padding:5px 4px;font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -303,6 +331,8 @@ button{border-radius:5px;text-transform:uppercase;letter-spacing:.55px;backgroun
   <button data-page="comms"><span class="ico">🎧</span>Squad HQ</button>
   <button data-page="market"><span class="ico">🕹️</span>Game Depot</button>
   <button data-page="monetization"><span class="ico">💎</span>Premium & Store</button>
+  <button data-page="tournaments"><span class="ico">🏆</span>Tournaments</button>
+  <button data-page="creator"><span class="ico">🎥</span>Creator Studio</button>
   <button type="button" id="newsNavButton"><span class="ico">🎬</span>Movies & Gaming News</button>
   <button data-page="owner" class="hidden"><span class="ico">📊</span>Owner Revenue</button>
   <button data-page="chats"><span class="ico">▣</span>Messages</button>
@@ -494,6 +524,22 @@ button{border-radius:5px;text-transform:uppercase;letter-spacing:.55px;backgroun
    <button id="czSubmitGameBtn">SAVE GAME DRAFT</button><p id="czSubmitGameStatus" class="muted" aria-live="polite">Payments coming soon. Draft submissions are not published and no payment is collected.</p>
   </div>
  </section>
+ <section id="tournamentsPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">COMPETE • CLIMB • CLAIM GLORY</div><h1>Tournament Command</h1><div class="muted">Discover competitions, organise your squad and track results.</div></div><span class="tag">TOURNAMENTS</span></div>
+  <div class="section-grid">
+   <div class="tile"><strong>🏆 Community tournaments</strong><p class="muted">Tournament discovery and registration are being prepared. No entry fees or payments are collected.</p><span class="tag">COMING SOON</span></div>
+   <div class="tile"><strong>🛡️ Team brackets</strong><p class="muted">Bracket management, match reporting and team progression will be added here.</p><span class="tag">IN DEVELOPMENT</span></div>
+   <div class="tile"><strong>📊 Match results</strong><p class="muted">Verified scores and player standings will appear when tournament services are connected.</p><span class="tag">PLANNED</span></div>
+  </div>
+ </section>
+ <section id="creatorPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">BUILD YOUR GAMING BRAND</div><h1>Creator Studio</h1><div class="muted">A future workspace for gaming creators, coaches and community organisers.</div></div><span class="tag">CREATOR TOOLS</span></div>
+  <div class="section-grid">
+   <div class="tile"><strong>🎬 Publish content</strong><p class="muted">Plan clips, guides, reviews and gaming updates. Publishing tools are not connected yet.</p><span class="tag">COMING SOON</span></div>
+   <div class="tile"><strong>🎯 Offer coaching</strong><p class="muted">Create coaching profiles and offer sessions once creator verification and payments are ready.</p><span class="tag">COMING SOON</span></div>
+   <div class="tile"><strong>📈 Creator analytics</strong><p class="muted">Track views, audience growth and marketplace performance after the creator backend is built.</p><span class="tag">PLANNED</span></div>
+  </div>
+ </section>
  <section id="ownerPage" class="app-page hidden">
   <div class="page-head"><div><div class="welcome-small">PRIVATE CONTROL ROOM</div><h1>Owner Revenue Dashboard</h1><div class="muted">Visible only to the configured website owner account.</div></div><span class="tag">OWNER ONLY</span></div>
   <div class="panel" id="ownerSetupNotice"><h2>🔐 Owner access needs setup</h2><p class="muted">This dashboard is locked until your Firebase Authentication UID is added to the owner configuration and protected by database rules. A hidden button or browser-only check is not sufficient security.</p><p class="muted">No revenue figures are displayed until real payment records are verified by the payment server.</p></div>
@@ -553,6 +599,7 @@ const firebaseConfig={
 };
 // SECURITY SETUP: set this to the owner's Firebase Authentication UID after deployment.
 // Keep owner authorization in Firebase rules / server claims too; this client check is only UI gating.
+// Owner UID currently retained from your existing project configuration. Verify it using Settings > COPY FIREBASE OWNER ID before changing it.
 const CHATZONE_OWNER_UID="bdEHxLKz9PVzHPtemEhIaWdBjw23";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id),path=(...p)=>ref(db,p.join("/"));
@@ -573,7 +620,7 @@ function page(id){
  if(id==="app")showAppPage(lastPage);
 }
 function showAppPage(id){
- const map={dashboard:"dashboardPage",chats:"chatsPage",friends:"friendsPage",games:"gamesPage",challenges:"challengesPage",leaderboard:"leaderboardPage",community:"communityPage",comms:"commsPage",market:"marketPage",monetization:"monetizationPage",owner:"ownerPage"};
+ const map={dashboard:"dashboardPage",chats:"chatsPage",friends:"friendsPage",games:"gamesPage",challenges:"challengesPage",leaderboard:"leaderboardPage",community:"communityPage",comms:"commsPage",market:"marketPage",monetization:"monetizationPage",owner:"ownerPage",tournaments:"tournamentsPage",creator:"creatorPage"};
  if(id==="owner"&&(!user||!CHATZONE_OWNER_UID||user.uid!==CHATZONE_OWNER_UID)){notify("Owner dashboard is locked until owner security is configured.");id="dashboard";}
  Object.values(map).forEach(x=>show(x,false));show(map[id]||map.dashboard,true);
  lastPage=id;
