@@ -385,6 +385,65 @@ input:focus,textarea:focus,select:focus{border-color:var(--signal);box-shadow:0 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
+
+<style id="cz-hybrid-premium-final">
+:root{
+ --bg:#080d10;--surface:#10191b;--panel:#142022;--panel2:#1b2a2b;
+ --line:#34494b;--text:#f1f6f4;--muted:#a0b0ae;
+ --purple:#9878ff;--pink:#d77bd2;--cyan:#68dce8;--green:#d9f36a;
+ --signal:#d9f36a;--shadow:0 22px 60px #0008;
+}
+html,body{background-color:var(--bg);color:var(--text)}
+body{background:
+ radial-gradient(ellipse at 82% 0%,#9878ff1b,transparent 32%),
+ radial-gradient(ellipse at 0% 70%,#d9f36a0d,transparent 35%),
+ linear-gradient(145deg,#080d10,#0c1518 60%,#080d10)}
+.sidebar{background:linear-gradient(180deg,#101b1dF7,#080f11F8);border-color:#2b3c3d}
+.brand-mark{background:linear-gradient(145deg,#d9f36a,#8eaa43);color:#10170a;box-shadow:0 0 25px #d9f36a30}
+.brand span:last-child{color:var(--signal)}
+.side-nav button{border-radius:12px;border-color:#263638;background:linear-gradient(145deg,#172324,#10191a);color:#d8e3df}
+.side-nav button.active,.side-nav button:hover{background:linear-gradient(105deg,#d9f36a19,#9878ff18);border-color:#a7bf5a;color:#fff;box-shadow:inset 3px 0 var(--signal),0 8px 24px #0005}
+.topbar{background:#0a1112ed;border-color:#2a3b3d}
+.panel,.tile,.stat-card,.activity,.achievement,.game-item{background:linear-gradient(145deg,#182527,#10191b 82%);border:1px solid #34484a;border-radius:15px;box-shadow:0 16px 38px #0005,inset 0 1px #ffffff08}
+.page-head{border-bottom:1px solid #34484a;padding-bottom:15px}
+.page-head h1{letter-spacing:-.5px}
+button{border-radius:11px;background:linear-gradient(115deg,#d9f36a,#a6c34b);border:1px solid #e7ff8a;color:#17200d;text-shadow:none;box-shadow:0 5px 0 #536c25,0 12px 25px #0005;font-weight:900}
+button:hover{filter:brightness(1.08);box-shadow:0 7px 0 #536c25,0 15px 28px #0006}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #536c25}
+button.secondary,.tabs button,.side-nav button,.bottom-nav button,.icon-btn,.google,.top-profile{background:linear-gradient(145deg,#1b2a2c,#111b1d);border:1px solid #405557;color:#e6efed;box-shadow:inset 0 1px #ffffff12,0 6px 18px #0004}
+button.secondary:hover,.tabs button:hover,.icon-btn:hover{border-color:var(--purple)}
+input,textarea,select{background:#0c1517;border:1px solid #3a5052;border-radius:12px;color:var(--text)}
+input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9878ff26}
+.hero-game{border-color:#64734b}
+.hero-game h1 span{color:var(--signal)}
+.stat-num{color:#e2f6a0}
+.progress span{background:linear-gradient(90deg,var(--signal),var(--cyan),var(--purple))}
+.messages,.cz-channel-feed{background:#0b1416;border-color:#34484a}
+.bubble{border-radius:13px}.mine{background:linear-gradient(120deg,#604b9c,#563e70);border-color:#a18bda}
+.bottom-nav{background:#091112f7!important;border-top:1px solid #34484a!important}
+.bottom-nav button.active{color:var(--signal)!important;border-color:#a8c65a!important}
+/* Android app/webview widths can report a tablet-sized CSS viewport.
+   Switch to the compact premium navigation before the old 700px breakpoint. */
+@media(max-width:1100px){
+ .sidebar{display:none!important}
+ .main{margin:0!important;padding:0 16px 94px!important;max-width:none}
+ .topbar{height:68px;gap:10px}
+ .content{padding-top:17px}
+ .bottom-nav{position:fixed!important;display:flex!important;left:0;right:0;bottom:0;z-index:1000;justify-content:space-around;gap:3px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(18px);overflow-x:auto}
+ .bottom-nav button{flex:1;min-width:58px;padding:7px 4px;font-size:10px}
+ .bottom-nav button span{display:block;font-size:18px;margin-bottom:2px}
+ .dashboard-grid,.lower-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .main{padding-left:12px!important;padding-right:12px!important}
+ .topbar{height:62px}.top-name{font-size:15px}
+ .search-wrap{max-width:none}.top-actions .icon-btn{display:none}
+ .page-head{align-items:flex-start;flex-direction:column}
+ .page-head h1{font-size:22px}.panel{padding:14px}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+
 </head>
 <body>
 <div class="shell">
