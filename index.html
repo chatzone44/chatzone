@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d0e">
+<meta name="theme-color" content="#09070d">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="ChatZone — Play, connect and compete with gamers.">
+<meta name="description" content="ChatZone — Connect, discover, play and belong.">
 <meta name="google-site-verification" content="thwuLOKGo7ve6vIHnNjg53PzsqHfvgseK7f3u9uX7i4">
-<title>ChatZone — Nexus Gaming Network</title>
+<title>ChatZone — Social Universe</title>
 <style>
 :root{
  --bg:#070914;--surface:#0c1020;--panel:#101629;--panel2:#151d32;--line:#222d48;
@@ -444,27 +444,105 @@ input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 
 }
 </style>
 
+
+<style id="chatzone-social-redesign">
+:root{--bg:#08070d;--surface:#111019;--panel:#15131e;--panel2:#201b2b;--line:#383044;--text:#f7f3fa;--muted:#aaa2b5;--purple:#a45cff;--pink:#fa397b;--cyan:#51d7e8;--green:#c5ff68;--signal:#ff456f;--shadow:0 24px 70px #000b}
+html{background:#08070d}
+body{background:radial-gradient(ellipse at 82% -8%,#9b3fff28,transparent 35%),radial-gradient(ellipse at 0 45%,#fa397b12,transparent 34%),linear-gradient(145deg,#08070d,#100c17 54%,#08070d);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+body:before{opacity:.16;background-image:linear-gradient(#a58ab51a 1px,transparent 1px),linear-gradient(90deg,#a58ab51a 1px,transparent 1px);background-size:48px 48px}
+.sidebar{width:250px;background:linear-gradient(180deg,#100d18f7,#09080ef7);border-right:1px solid #3c2b4b;box-shadow:16px 0 50px #0007}
+.brand{font-size:22px;letter-spacing:2px;padding-bottom:24px}.brand-mark{background:linear-gradient(140deg,#fa397b,#812cff);border-radius:13px;box-shadow:0 0 32px #b33fff88}
+.nav-label{color:#9b8da8;letter-spacing:2px}.side-nav{gap:7px}
+.side-nav button{min-height:45px;border-radius:12px;background:transparent;border:1px solid transparent;color:#b9afc5;box-shadow:none;text-transform:none;letter-spacing:.2px;font-size:12px}
+.side-nav button.active,.side-nav button:hover{background:linear-gradient(100deg,#8c35d933,#f83d771c);border-color:#9f4ee65c;color:#fff;box-shadow:inset 3px 0 #ff477f,0 8px 25px #0004}
+.main{margin-left:250px;padding:0 30px 50px}
+.topbar{height:78px;background:#0b0912e8;border-color:#30263b}
+.top-name{font-size:19px;letter-spacing:.2px}
+.search-wrap input{background:#15111d;border:1px solid #40334d;border-radius:13px}
+.icon-btn,.top-profile{border-radius:13px;background:linear-gradient(145deg,#292135,#15111e);border:1px solid #58436b;box-shadow:inset 0 1px #fff2,0 8px 20px #0007}
+.top-profile{border-radius:50%;border-color:#b15aff}
+.content{padding-top:27px}
+.page-head{align-items:center;border-bottom:1px solid #392a45;padding-bottom:18px;margin-bottom:22px}
+.page-head h1{text-transform:none;letter-spacing:-.8px;font-size:clamp(25px,3vw,34px)}
+.welcome-small{color:#d18cff;letter-spacing:2px}
+.panel,.tile,.stat-card,.activity,.achievement,.game-item{background:linear-gradient(145deg,#1b1724,#100e17);border:1px solid #3d3049;border-radius:17px;box-shadow:0 18px 48px #0007,inset 0 1px #fff1}
+.panel{padding:19px}
+button{min-height:43px;padding:11px 17px;border-radius:12px;text-transform:uppercase;letter-spacing:1px;font-size:11px;font-weight:900;color:white;background:linear-gradient(120deg,#fa397b,#a52dce 60%,#653be8);border:1px solid #ff85b1;box-shadow:0 5px 0 #632044,0 12px 28px #e32c7040,inset 0 1px #ffffff55;transition:transform .16s,filter .16s,box-shadow .16s}
+button:hover{filter:brightness(1.18);transform:translateY(-3px);box-shadow:0 8px 0 #632044,0 18px 35px #e32c7060,inset 0 1px #ffffff66}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #632044,0 4px 12px #0008}
+button.secondary,.tabs button,.side-nav button,.bottom-nav button,.icon-btn,.top-profile{background:linear-gradient(145deg,#2a2335,#14111c);border:1px solid #574565;color:#f0e9f6;box-shadow:inset 0 1px #ffffff12,0 7px 17px #0006}
+button.secondary:hover,.tabs button:hover,.icon-btn:hover{border-color:#d36cff;color:#fff}
+button.success{background:linear-gradient(120deg,#20c9a0,#117d7b);border-color:#70ffe0;color:#041c19;box-shadow:0 5px 0 #07564d,0 12px 24px #0dbf9b35}
+button.danger{background:linear-gradient(120deg,#ff3e62,#a91f50);border-color:#ff91a6;color:white;box-shadow:0 5px 0 #6a1834,0 12px 24px #f33a6835}
+input,textarea,select{background:linear-gradient(145deg,#171320,#0e0c14);border:1px solid #463650;border-radius:11px;color:#fff}
+input:focus,textarea:focus,select:focus{border-color:#be65ff;box-shadow:0 0 0 3px #a54cff26}
+.hero-game{min-height:355px;border:1px solid #8d3c8c;background:linear-gradient(90deg,#090711 2%,#090711df 44%,#10091b55),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600') center/cover;border-radius:22px}
+.hero-game h1{font-size:clamp(38px,5vw,66px);line-height:.98;letter-spacing:-2px;text-transform:uppercase}
+.hero-game h1 span{color:#ff5b9b;text-shadow:0 0 30px #e62f8d99}
+.eyebrow,.tag{border-radius:6px;color:#f2baff;border-color:#a750cf;background:#351747}
+.stat-num{color:#f5c6ff}.progress span{background:linear-gradient(90deg,#fb3e80,#9c4dff,#51d7e8)}
+.activity,.achievement,.game-item,.stat-card{border-radius:14px}
+.bottom-nav{display:none}
+.dashboard-quick-actions{display:flex;gap:9px;flex-wrap:wrap}
+.dating-hero{display:flex;align-items:center;gap:22px;margin-bottom:16px;min-height:180px;background:radial-gradient(circle at 10% 50%,#ff3b8029,transparent 36%),linear-gradient(110deg,#211226,#12101c);border-color:#6b355d}
+.dating-orb{width:94px;height:94px;flex-shrink:0;display:grid;place-items:center;border-radius:28px;background:linear-gradient(145deg,#ff4c8c,#7d2de0);font-size:46px;box-shadow:0 0 50px #ed3d8860;transform:rotate(-7deg)}
+.dating-hero-copy h2{font-size:27px;margin:9px 0 5px;letter-spacing:-.8px}
+.dating-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.dating-settings label{margin-top:12px}.dating-settings label input[type=checkbox]{accent-color:#fb4787}
+.dating-safety{font-size:11px;color:#ffb7c8;background:#3b1728;border:1px solid #71334c;border-radius:10px;padding:11px;margin-top:15px}
+.dating-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dating-directory{display:grid;gap:10px;margin-top:13px}
+.dating-person{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #493652;border-radius:14px;background:linear-gradient(110deg,#211829,#13101a)}
+.dating-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;flex-shrink:0;background:linear-gradient(145deg,#fa397b,#8737da);font-weight:950;font-size:20px}
+.dating-person-details{flex:1;min-width:0}.dating-person-details strong{font-size:14px}.dating-person-details p{margin:5px 0 0;color:#d1c7d7;font-size:12px}
+.dating-person button{white-space:nowrap}
+@media(max-width:1050px){.sidebar{width:220px}.main{margin-left:220px;padding-left:18px;padding-right:18px}.dating-layout{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{display:none}.main{margin:0;padding:0 13px 28px}
+ .topbar{height:62px;gap:8px;position:sticky;top:0}.top-name{font-size:15px}.search-wrap{max-width:none}.top-actions .icon-btn{display:none}
+ .content{padding-top:14px}
+ .bottom-nav{display:flex!important;position:sticky;top:62px;bottom:auto;z-index:30;margin:0 -13px 12px;padding:9px 10px;gap:7px;overflow-x:auto;justify-content:flex-start;background:#0d0a14f5!important;border-top:1px solid #392847!important;border-bottom:1px solid #392847;backdrop-filter:blur(18px);scrollbar-width:none}
+ .bottom-nav button{min-width:78px;flex:0 0 auto;padding:9px 10px;border-radius:12px;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:3px}
+ .bottom-nav button.active{color:#ff8fba!important;border-color:#d44c98!important;background:linear-gradient(145deg,#42203f,#1d1525)!important;box-shadow:inset 0 -2px #ff4e94,0 5px 16px #0007}
+ .page-head{align-items:flex-start;flex-direction:column;gap:12px}.page-head h1{font-size:25px}
+ .hero-game{min-height:300px;border-radius:18px}.hero-game h1{font-size:39px}
+ .stats-grid{grid-template-columns:repeat(2,1fr)}.activity-grid{grid-template-columns:repeat(2,1fr)}
+ .panel{padding:14px}.dating-hero{align-items:flex-start;padding:17px;gap:14px}.dating-orb{width:58px;height:58px;border-radius:18px;font-size:30px}
+ .dating-hero-copy h2{font-size:22px}.dating-person{align-items:flex-start;flex-wrap:wrap}.dating-person button{margin-left:60px}
+ .dashboard-quick-actions{width:100%}
+}
+
+.cz-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.cz-mini-card{position:relative;overflow:hidden;border-radius:18px!important;padding:14px!important;background:linear-gradient(155deg,#21182c,#100e18)!important;border:1px solid #574064!important;box-shadow:0 18px 38px #0008!important}
+.cz-mini-card:after{content:"";position:absolute;inset:auto -30px -55px auto;width:150px;height:150px;border-radius:50%;background:#d6388d20;filter:blur(8px);pointer-events:none}
+.cz-mini-art{height:145px!important;border-radius:14px!important;margin-bottom:14px;display:grid;place-items:center;font-size:55px!important;background:radial-gradient(circle at 50% 40%,#a640ff55,transparent 48%),linear-gradient(145deg,#26152e,#0b101c)!important;border:1px solid #65406e}
+.cz-mini-card h3{font-size:14px!important;letter-spacing:1.2px;color:#fff}
+.cz-mini-card p{min-height:42px;color:#b9adbf}
+.cz-game-start{width:100%;margin-top:8px}
+</style>
+
 </head>
 <body>
 <div class="shell">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brand-mark">◈</div><div>CHAT<span>ZONE</span></div></div>
- <div class="nav-label">WORKSPACE</div>
+ <div class="nav-label">YOUR UNIVERSE</div>
  <nav class="side-nav">
   <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
-  <button data-page="games"><span class="ico">🎮</span>Playground</button>
-  <button data-page="challenges"><span class="ico">⚡</span>Quests</button>
-  <button data-page="leaderboard"><span class="ico">🏆</span>Rankings</button>
-  <button data-page="friends"><span class="ico">♧</span>Friends</button>
-  <button data-page="community"><span class="ico">🌐</span>Community</button>
-  <button data-page="comms"><span class="ico">🎧</span>Squad HQ</button>
-  <button data-page="market"><span class="ico">🕹️</span>Game Depot</button>
-  <button data-page="monetization"><span class="ico">💎</span>Premium & Store</button>
+  <button data-page="games"><span class="ico">🎮</span>Games & Play</button>
+  <button data-page="challenges"><span class="ico">⚡</span>Challenges</button>
+  <button data-page="leaderboard"><span class="ico">🏆</span>Top Creators</button>
+  <button data-page="friends"><span class="ico">♧</span>People</button>
+  <button data-page="community"><span class="ico">🌐</span>Social Feed</button>
+  <button data-page="dating"><span class="ico">♥</span>Serious Dating</button>
+  <button data-page="comms"><span class="ico">🎧</span>Voice & Rooms</button>
+  <button data-page="market"><span class="ico">✦</span>Marketplace</button>
+  <button data-page="monetization"><span class="ico">💎</span>Premium</button>
   <button data-page="tournaments"><span class="ico">🏆</span>Tournaments</button>
   <button data-page="creator"><span class="ico">🎥</span>Creator Studio</button>
   <button type="button" id="newsNavButton"><span class="ico">🎬</span>Movies & Gaming News</button>
   <button data-page="owner" class="hidden"><span class="ico">📊</span>Owner Revenue</button>
-  <button data-page="chats"><span class="ico">▣</span>Messages</button>
+  <button data-page="chats"><span class="ico">▣</span>Inbox</button>
   <button data-page="settings"><span class="ico">⚙</span>Settings</button>
  </nav>
  <div class="sidebar-bottom">
@@ -475,7 +553,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 
 </aside>
 <div class="main">
 <header class="topbar">
- <div><div class="welcome-small">WELCOME TO THE ARENA</div><div class="top-name" id="topGreeting">ChatZone</div></div>
+ <div><div class="welcome-small">YOUR WORLD. YOUR PEOPLE.</div><div class="top-name" id="topGreeting">ChatZone</div></div>
  <div class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" placeholder="Search gamers, games, community..." aria-label="Search"></div>
  <div class="top-actions">
   <button class="icon-btn" id="quickGames" title="Games">🎮</button>
@@ -487,7 +565,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 
 <!-- WELCOME / AUTH -->
 <section id="welcome">
  <div class="panel hero-game">
-  <div class="hero-copy"><span class="eyebrow">YOUR NEXT LEVEL STARTS HERE</span><h1>PLAY. <span>CONNECT.</span> CONQUER.</h1><p>Find your squad, build your reputation and make every match count.</p><div class="btn-row"><button id="heroJoin">ENTER THE NEXUS</button><button class="secondary" id="heroExplore">EXPLORE FEATURES</button></div></div>
+  <div class="hero-copy"><span class="eyebrow">YOUR WORLD STARTS HERE</span><h1>FIND YOUR <span>PEOPLE.</span> FIND YOUR PLACE.</h1><p>Meet new people, share your interests, discover entertainment and build something real.</p><div class="btn-row"><button id="heroJoin">ENTER THE NEXUS</button><button class="secondary" id="heroExplore">EXPLORE FEATURES</button></div></div>
  </div>
  <div class="auth-wrap"><div class="panel">
   <div class="hero-mark">◈</div><h2 class="auth-title" id="authTitle">Welcome Back</h2><p class="muted" style="text-align:center">Your squad is waiting.</p>
@@ -513,11 +591,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 
 <!-- APP -->
 <section id="app" class="hidden">
  <section id="dashboardPage" class="app-page">
-  <div class="page-head"><div><div class="welcome-small">PLAYER OVERVIEW</div><h1>Your Dashboard</h1><div class="muted">Your gaming universe, all in one place.</div></div><button class="small" id="dashboardPlay">＋ Find a squad</button></div>
+  <div class="page-head"><div><div class="welcome-small">THE SOCIAL UNIVERSE</div><h1>Your world, in motion.</h1><div class="muted">Your people, passions and entertainment — all in one place.</div></div><div class="dashboard-quick-actions"><button class="small" id="dashboardPlay">＋ Meet people</button><button class="secondary small" onclick="document.querySelector('[data-page=dating]').click()">♥ Serious dating</button></div></div>
   <div class="dashboard-grid">
    <div>
     <div class="panel hero-game">
-     <div class="hero-copy"><span class="eyebrow">FEATURED GAME · COMMUNITY PICK</span><h1>NEXUS <span>FRONTIER</span></h1><p>Unite, fight and conquer. The frontier is calling.</p><div class="btn-row"><button id="launchGame">▶ LAUNCH GAME</button><button class="secondary" id="saveFeatured">☆ Save game</button></div></div>
+     <div class="hero-copy"><span class="eyebrow">CHATZONE · OPEN YOUR WORLD</span><h1>MEET. <span>CREATE.</span> BELONG.</h1><p>Discover people, share what you love, find your next obsession and make real connections.</p><div class="btn-row"><button id="launchGame">▶ LAUNCH GAME</button><button class="secondary" id="saveFeatured">☆ Save game</button></div></div>
     </div>
     <div class="stats-grid">
      <div class="stat-card"><div class="stat-label">Player level</div><div class="stat-num" id="level">1</div></div>
@@ -533,7 +611,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 
     </div></div>
    </div>
    <div>
-    <div class="panel"><h2>🎮 MY GAME COLLECTION</h2><div class="feature-list">
+    <div class="panel"><h2>✦ YOUR INTERESTS & DISCOVERIES</h2><div class="feature-list">
      <div class="game-item"><div class="game-thumb">🌌</div><div class="grow"><strong>NEXUS FRONTIER</strong><div class="muted">Online co-op shooter</div><div class="progress"><span style="width:72%"></span></div></div></div>
      <div class="game-item"><div class="game-thumb">🔥</div><div class="grow"><strong>SHADOW ORIGINS</strong><div class="muted">Stealth action</div><div class="progress"><span style="width:58%;background:linear-gradient(90deg,#e78b48,#ffbf64)"></span></div></div></div>
      <div class="game-item"><div class="game-thumb">🚀</div><div class="grow"><strong>GALAXY RACERS</strong><div class="muted">Arcade racing</div><div class="progress"><span style="width:91%;background:linear-gradient(90deg,#16bca5,#4be5b2)"></span></div></div></div>
@@ -545,6 +623,30 @@ input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 
   <div class="lower-grid">
    <div class="panel"><h2>🏅 RECENT ACHIEVEMENTS</h2><div class="achievement-grid"><div class="achievement"><b>⚡</b><span>QUICK START</span></div><div class="achievement"><b>🛡️</b><span>SURVIVOR</span></div><div class="achievement"><b>🎁</b><span>COLLECTOR</span></div><div class="achievement"><b>♟️</b><span>TACTICIAN</span></div><div class="achievement"><b>🔥</b><span>UNSTOPPABLE</span></div></div></div>
    <div class="panel"><h2>🎁 DAILY REWARD</h2><p class="muted">Claim your daily participation reward and keep your streak alive.</p><button id="dailyReward">CLAIM +10 XP</button><div id="rewardMsg" class="muted" style="margin-top:8px"></div></div>
+  </div>
+ </section>
+
+ <section id="datingPage" class="app-page hidden">
+  <div class="page-head"><div><div class="welcome-small">REAL CONNECTIONS · 18+</div><h1>Serious connections</h1><div class="muted">Meet adults who are intentionally looking for a meaningful relationship.</div></div></div>
+  <div class="dating-hero panel">
+   <div class="dating-orb">♥</div><div class="dating-hero-copy"><span class="eyebrow">SLOW DOWN. CONNECT BETTER.</span><h2>Not another swipe game.</h2><p class="muted">A calmer space to discover people, share what matters and start with a conversation. Dating is optional — your profile stays out of this space until you opt in.</p></div>
+  </div>
+  <div class="dating-layout">
+   <div class="panel dating-settings">
+    <h2>YOUR DATING PROFILE</h2>
+    <p class="muted">Only adults aged 18+ can opt in. Use a first name or nickname. Never post your phone number, home address or financial details.</p>
+    <label><input id="datingOptIn" type="checkbox" style="width:auto;margin-right:8px"> I am 18 or older and want to appear in the dating directory.</label>
+    <label>Your age</label><input id="datingAge" type="number" min="18" max="99" placeholder="18+">
+    <label>I'm looking for</label><select id="datingLooking"><option value="Long-term relationship">A long-term relationship</option><option value="Marriage-minded">A marriage-minded relationship</option><option value="Getting to know someone">To get to know someone seriously</option></select>
+    <label>About the kind of connection I want</label><textarea id="datingBio" maxlength="300" placeholder="What matters to you in a relationship?"></textarea>
+    <label>City or general area (optional)</label><input id="datingCity" maxlength="60" placeholder="e.g. Takoradi">
+    <button id="saveDating">SAVE DATING PREFERENCES</button><p class="muted" id="datingStatus" aria-live="polite"></p>
+    <p class="dating-safety">Safety first: ChatZone does not verify identity or relationship status. Meet in public, tell someone you trust, and report suspicious behaviour.</p>
+   </div>
+   <div class="panel dating-discover">
+    <div class="dating-list-head"><div><h2>PEOPLE OPEN TO LOVE</h2><p class="muted">Only profiles that have opted in are shown.</p></div><button id="refreshDating" class="secondary small">↻ REFRESH</button></div>
+    <div id="datingDirectory" class="dating-directory"><div class="empty">Sign in and opt in to explore the directory.</div></div>
+   </div>
   </div>
  </section>
  <section id="chatsPage" class="app-page hidden">
@@ -563,12 +665,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 
   <div class="panel cz-arena-panel" style="margin-bottom:16px">
    <div class="cz-arena-kicker">⚠️ ORIGINAL CHATZONE ARCADE</div>
    <h2>ENTER THE DANGER ZONE</h2>
-   <p class="muted">Three brutal skill trials. Survive, score and beat your personal best. Difficulty rises as you play.</p>
+   <p class="muted">Four arcade missions with escalating threats, reactive controls and score-chasing runs. Beat your best and unlock bragging rights.</p>
    <div class="cz-mini-grid">
-    <article class="cz-mini-card"><div class="cz-mini-art cz-art-void">☠</div><h3>VOID HUNTER</h3><p>Blast hostile drones before they overwhelm you.</p><button class="cz-game-start" data-minigame="shooter">ENTER TRIAL</button></article>
-    <article class="cz-mini-card"><div class="cz-mini-art cz-art-run">⚡</div><h3>STICKMAN: LAST RUN</h3><p>Jump over spikes, dodge saws, slide under low barriers and race across deadly gaps.</p><button class="cz-game-start" data-minigame="runner">ENTER TRIAL</button></article>
-    <article class="cz-mini-card"><div class="cz-mini-art cz-art-abyss">👁</div><h3>ABYSS SURVIVOR</h3><p>Outlast the hunters in an arena that gets deadlier every second.</p><button class="cz-game-start" data-minigame="survival">ENTER TRIAL</button></article>
-    <article class="cz-mini-card"><div class="cz-mini-art" style="background:radial-gradient(circle at 50% 35%,#6dffcf66,transparent 55%),linear-gradient(145deg,#101e31,#071018);color:#9affdf;text-shadow:0 0 22px #42ffc7">🗡️</div><h3>SHADOW ASSASSIN</h3><p>Slip past guards, collect three intel chips and reach the extraction point unseen.</p><button class="cz-game-start" data-minigame="assassin">START MISSION</button></article>
+    <article class="cz-mini-card"><div class="cz-mini-art cz-art-void">☠</div><h3>NEON BREACH</h3><p>Blast hostile drones before they overwhelm you.</p><button class="cz-game-start" data-minigame="shooter">ENTER TRIAL</button></article>
+    <article class="cz-mini-card"><div class="cz-mini-art cz-art-run">⚡</div><h3>RIFT RUNNER</h3><p>Thread through collapsing barriers, laser traps and high-speed hazard lanes.</p><button class="cz-game-start" data-minigame="runner">ENTER TRIAL</button></article>
+    <article class="cz-mini-card"><div class="cz-mini-art cz-art-abyss">👁</div><h3>LAST LIGHT</h3><p>Outlast the hunters in an arena that gets deadlier every second.</p><button class="cz-game-start" data-minigame="survival">ENTER TRIAL</button></article>
+    <article class="cz-mini-card"><div class="cz-mini-art" style="background:radial-gradient(circle at 50% 35%,#6dffcf66,transparent 55%),linear-gradient(145deg,#101e31,#071018);color:#9affdf;text-shadow:0 0 22px #42ffc7">🗡️</div><h3>GHOST PROTOCOL</h3><p>Slip past guards, collect three intel chips and reach the extraction point unseen.</p><button class="cz-game-start" data-minigame="assassin">START MISSION</button></article>
    </div>
   </div>
   <div class="panel cz-phone-games" style="margin-bottom:16px">
@@ -706,7 +808,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 
 </main>
 </div>
 <nav class="bottom-nav" id="mobileNav">
- <button class="active" data-page="dashboard"><span>⌂</span>Home</button><button data-page="chats"><span>▣</span>Chats</button><button data-page="friends"><span>♧</span>Friends</button><button data-page="community"><span>🌐</span>Feed</button><button data-page="games"><span>🎮</span>Games</button><button data-page="comms"><span>🎧</span>Squad</button><button data-page="market"><span>🕹️</span>Depot</button><button data-page="settings"><span>⚙</span>Settings</button>
+ <button class="active" data-page="dashboard"><span>⌂</span>Discover</button><button data-page="friends"><span>♧</span>People</button><button data-page="dating"><span>♥</span>Dating</button><button data-page="community"><span>◉</span>Feed</button><button data-page="chats"><span>▣</span>Inbox</button><button data-page="games"><span>✦</span>Play</button><button data-page="comms"><span>🎧</span>Squad</button><button data-page="market"><span>🕹️</span>Depot</button><button data-page="settings"><span>⚙</span>Settings</button>
 </nav>
 </div>
 <div id="toast" class="toast hidden" role="status"></div>
@@ -749,7 +851,7 @@ function page(id){
  if(id==="app")showAppPage(lastPage);
 }
 function showAppPage(id){
- const map={dashboard:"dashboardPage",chats:"chatsPage",friends:"friendsPage",games:"gamesPage",challenges:"challengesPage",leaderboard:"leaderboardPage",community:"communityPage",comms:"commsPage",market:"marketPage",monetization:"monetizationPage",owner:"ownerPage",tournaments:"tournamentsPage",creator:"creatorPage"};
+ const map={dashboard:"dashboardPage",dating:"datingPage",chats:"chatsPage",friends:"friendsPage",games:"gamesPage",challenges:"challengesPage",leaderboard:"leaderboardPage",community:"communityPage",comms:"commsPage",market:"marketPage",monetization:"monetizationPage",owner:"ownerPage",tournaments:"tournamentsPage",creator:"creatorPage"};
  if(id==="owner"&&(!user||!CHATZONE_OWNER_UID||user.uid!==CHATZONE_OWNER_UID)){notify("Owner dashboard is locked until owner security is configured.");id="dashboard";}
  Object.values(map).forEach(x=>show(x,false));show(map[id]||map.dashboard,true);
  lastPage=id;
@@ -946,7 +1048,26 @@ $("openNews").onclick=()=>{page("newsPage");loadNews("movies")};$("refreshNews")
  function cube(x,y,w,h,color){let d=Math.max(8,w*.22),top=y;ctx.save();ctx.shadowBlur=20;ctx.shadowColor=color;poly([[x,top+d],[x+d,top],[x+w+d,top],[x+w,top+d]],"#ffffff30",color);poly([[x+w,top+d],[x+w+d,top],[x+w+d,top+h-d],[x+w,top+h]],color,"#ffffff55");poly([[x,top+d],[x+w,top+d],[x+w,top+h],[x,top+h]],color,"#ffffff88");ctx.restore()}
  function ship(x,y){ctx.save();ctx.translate(x,y);ctx.shadowBlur=24;ctx.shadowColor="#54edff";poly([[0,-25],[20,16],[0,9],[-20,16]],"#b7fbff","#42eaff");poly([[0,-17],[8,9],[0,5],[-8,9]],"#ffffff","#9efaff");poly([[-12,11],[-25,23],[-5,17]],"#8d4dff");poly([[12,11],[25,23],[5,17]],"#8d4dff");ctx.restore()}
  function background(){let g=ctx.createLinearGradient(0,0,0,500);g.addColorStop(0,"#080b20");g.addColorStop(.55,"#111333");g.addColorStop(1,"#050713");ctx.fillStyle=g;ctx.fillRect(0,0,900,500);let glow=ctx.createRadialGradient(450,240,10,450,240,430);glow.addColorStop(0,"#6634a522");glow.addColorStop(1,"#05071300");ctx.fillStyle=glow;ctx.fillRect(0,0,900,500);ctx.strokeStyle="rgba(95,224,255,.20)";ctx.lineWidth=1;for(let i=0;i<18;i++){let y=205+i*i*.9;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke()}for(let i=-12;i<=12;i++){ctx.beginPath();ctx.moveTo(450+i*8,190);ctx.lineTo(450+i*75,500);ctx.stroke()}for(let i=0;i<65;i++){let x=(i*173)%900,y=(i*97+elapsed*22)%490;ctx.fillStyle=i%3?"#9b8dff88":"#6df5ff99";ctx.fillRect(x,y,2,2)};ctx.fillStyle="#060916";ctx.fillRect(0,0,900,12)}
- function stickman(x,y,sliding=false){ctx.save();ctx.translate(x,y);ctx.strokeStyle="#e8ffe0";ctx.lineWidth=8;ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowBlur=18;ctx.shadowColor="#b7f34a";if(sliding){ctx.beginPath();ctx.arc(-4,-17,12,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(5,-8);ctx.lineTo(30,-2);ctx.lineTo(49,4);ctx.moveTo(12,-5);ctx.lineTo(-8,4);ctx.moveTo(28,-2);ctx.lineTo(45,14);ctx.stroke()}else{ctx.beginPath();ctx.arc(0,-47,13,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-33);ctx.lineTo(0,-5);ctx.moveTo(0,-25);ctx.lineTo(-18,-12);ctx.moveTo(0,-25);ctx.lineTo(18,-12);ctx.moveTo(0,-5);ctx.lineTo(-15,18);ctx.moveTo(0,-5);ctx.lineTo(15,18);ctx.stroke()}ctx.restore()}
+ function runnerAvatar(x,y,sliding=false){
+  ctx.save();ctx.translate(x,y);ctx.shadowBlur=20;ctx.shadowColor="#58e8ff";
+  if(sliding){
+   ctx.fillStyle="#18263c";ctx.strokeStyle="#70efff";ctx.lineWidth=3;
+   ctx.beginPath();ctx.roundRect(-22,-25,55,24,10);ctx.fill();ctx.stroke();
+   ctx.fillStyle="#ff4e9b";ctx.beginPath();ctx.arc(25,-18,10,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle="#a9f8ff";ctx.lineWidth=7;ctx.lineCap="round";
+   ctx.beginPath();ctx.moveTo(-5,-5);ctx.lineTo(-26,9);ctx.moveTo(10,-5);ctx.lineTo(30,8);ctx.stroke();
+  }else{
+   ctx.fillStyle="#14243b";ctx.strokeStyle="#71edff";ctx.lineWidth=3;
+   ctx.beginPath();ctx.roundRect(-12,-38,24,34,8);ctx.fill();ctx.stroke();
+   ctx.fillStyle="#ff4b99";ctx.beginPath();ctx.arc(0,-49,13,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#dffcff";ctx.fillRect(-8,-52,16,4);
+   ctx.strokeStyle="#b8faff";ctx.lineWidth=7;ctx.lineCap="round";ctx.lineJoin="round";
+   ctx.beginPath();ctx.moveTo(-8,-29);ctx.lineTo(-19,-11);ctx.moveTo(8,-29);ctx.lineTo(19,-12);
+   ctx.moveTo(-5,-5);ctx.lineTo(-15,17);ctx.moveTo(5,-5);ctx.lineTo(16,16);ctx.stroke();
+   ctx.strokeStyle="#ff4b99";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-36);ctx.lineTo(0,-14);ctx.stroke();
+  }
+  ctx.restore();
+ }
  function draw(){background();if(mode==="assassin"){
   const tile=60,rows=["###############","#....#........#","#....#..##....#","#.............#","###..####..##.#","#.............#","#..##.....#...#","###############"];
   ctx.save();ctx.fillStyle="#081b20";ctx.fillRect(0,0,900,500);
@@ -956,7 +1077,7 @@ $("openNews").onclick=()=>{page("newsPage");loadNews("movies")};$("refreshNews")
   guards.forEach(g=>{ctx.save();ctx.translate(g.x,g.y);ctx.rotate(g.dir>0?0:Math.PI);ctx.fillStyle="#ff526e22";ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(130,-52);ctx.lineTo(130,52);ctx.closePath();ctx.fill();ctx.shadowBlur=16;ctx.shadowColor="#ff5a78";ctx.fillStyle="#ff6b83";ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fill();ctx.fillStyle="#1a0d1a";ctx.fillRect(4,-4,7,4);ctx.restore()});
   if(stealth>0){ctx.save();ctx.globalAlpha=.28;ctx.shadowBlur=30;ctx.shadowColor="#60ffe0";ctx.strokeStyle="#60ffe0";ctx.lineWidth=4;ctx.beginPath();ctx.arc(player.x,player.y,27+Math.sin(elapsed*12)*4,0,Math.PI*2);ctx.stroke();ctx.restore()}
   orb(player.x,player.y,player.r,stealth>0?"#71ffe0":"#9c8cff");text("SHADOW ASSASSIN // INFILTRATION",22,35,15,"#76ffd7");text("INTEL "+intel+" / 3",760,35,15,"#fff");
- }else if(mode==="runner"){let horizon=player.ground;ctx.fillStyle="#0b1713";ctx.fillRect(0,horizon,900,500-horizon);ctx.fillStyle="#17281d";for(let i=0;i<9;i++){let bx=((i*137-elapsed*95)%1050+1050)%1050-75;ctx.fillRect(bx,horizon-90-(i%3)*27,48,90+(i%3)*27)}ctx.strokeStyle="#b7f34a";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,horizon);ctx.lineTo(900,horizon);ctx.stroke();ctx.strokeStyle="#b7f34a44";ctx.lineWidth=2;for(let i=0;i<14;i++){let x=((i*93-elapsed*speedRun())%1000+1000)%1000-50;ctx.beginPath();ctx.moveTo(x,horizon+18);ctx.lineTo(x-30,horizon+18);ctx.stroke()}for(let f of foes){if(f.kind==="pit"){ctx.fillStyle="#020505";ctx.fillRect(f.x,horizon-2,f.w,65);ctx.strokeStyle="#ff5d78";ctx.lineWidth=4;ctx.strokeRect(f.x,horizon-2,f.w,65)}else if(f.kind==="saw"){ctx.save();ctx.translate(f.x+f.w/2,f.y+f.h/2);ctx.rotate(elapsed*5);ctx.fillStyle="#ff5d78";for(let k=0;k<8;k++){ctx.rotate(Math.PI/4);ctx.fillRect(-4,-f.h/2,f.w*.45,f.h*.55)}ctx.beginPath();ctx.arc(0,0,f.w*.32,0,Math.PI*2);ctx.fillStyle="#ffd2d9";ctx.fill();ctx.restore()}else{ctx.shadowBlur=20;ctx.shadowColor="#ff5d78";ctx.fillStyle="#ff5d78";ctx.fillRect(f.x,f.y,f.w,f.h);ctx.shadowBlur=0;ctx.fillStyle="#ffe0e5";ctx.fillRect(f.x+5,f.y+5,Math.max(5,f.w-10),5)}}stickman(player.x,player.y-18,player.sliding)}
+ }else if(mode==="runner"){let horizon=player.ground;ctx.fillStyle="#0b1713";ctx.fillRect(0,horizon,900,500-horizon);ctx.fillStyle="#17281d";for(let i=0;i<9;i++){let bx=((i*137-elapsed*95)%1050+1050)%1050-75;ctx.fillRect(bx,horizon-90-(i%3)*27,48,90+(i%3)*27)}ctx.strokeStyle="#b7f34a";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,horizon);ctx.lineTo(900,horizon);ctx.stroke();ctx.strokeStyle="#b7f34a44";ctx.lineWidth=2;for(let i=0;i<14;i++){let x=((i*93-elapsed*speedRun())%1000+1000)%1000-50;ctx.beginPath();ctx.moveTo(x,horizon+18);ctx.lineTo(x-30,horizon+18);ctx.stroke()}for(let f of foes){if(f.kind==="pit"){ctx.fillStyle="#020505";ctx.fillRect(f.x,horizon-2,f.w,65);ctx.strokeStyle="#ff5d78";ctx.lineWidth=4;ctx.strokeRect(f.x,horizon-2,f.w,65)}else if(f.kind==="saw"){ctx.save();ctx.translate(f.x+f.w/2,f.y+f.h/2);ctx.rotate(elapsed*5);ctx.fillStyle="#ff5d78";for(let k=0;k<8;k++){ctx.rotate(Math.PI/4);ctx.fillRect(-4,-f.h/2,f.w*.45,f.h*.55)}ctx.beginPath();ctx.arc(0,0,f.w*.32,0,Math.PI*2);ctx.fillStyle="#ffd2d9";ctx.fill();ctx.restore()}else{ctx.shadowBlur=20;ctx.shadowColor="#ff5d78";ctx.fillStyle="#ff5d78";ctx.fillRect(f.x,f.y,f.w,f.h);ctx.shadowBlur=0;ctx.fillStyle="#ffe0e5";ctx.fillRect(f.x+5,f.y+5,Math.max(5,f.w-10),5)}}runnerAvatar(player.x,player.y-18,player.sliding)}
  else {foes.forEach(f=>orb(f.x,f.y,f.r,f.color||"#ff477e"));shots.forEach(s=>{ctx.save();ctx.shadowBlur=18;ctx.shadowColor="#67f7ff";ctx.fillStyle="#c8ffff";ctx.fillRect(s.x-3,s.y-12,6,18);ctx.restore()});sparks.forEach(s=>orb(s.x,s.y,s.r,"#bd82ff"));ship(player.x,player.y)}
  if(mode!=="assassin") {text(mode==="runner"?"HELLRUN // BLACKOUT":mode==="survival"?"ABYSS // SURVIVAL":"VOID HUNTER // COMBAT",22,35,15,"#b98aff");text("SCORE "+score,760,35,15,"#fff")}
  if(!running&&over){ctx.fillStyle="rgba(2,4,12,.76)";ctx.fillRect(0,0,900,500);ctx.save();ctx.shadowBlur=30;ctx.shadowColor=missionWon?"#55ffc4":"#ff4b9b";text(missionWon?"MISSION COMPLETE":"YOU WERE ELIMINATED",missionWon?315:270,225,30,missionWon?"#76ffd7":"#ff6c9d");ctx.restore();text("TAP RESTART TO PLAY AGAIN",300,265,16,"#fff");}
@@ -1014,6 +1135,55 @@ $("openNews").onclick=()=>{page("newsPage");loadNews("movies")};$("refreshNews")
   else{window.open(store,"_blank","noopener")}
  }));
 })();
+
+
+/* Optional 18+ serious dating directory. Profiles only appear after explicit opt-in. */
+function renderDatingCard(uid,p){
+ const card=document.createElement("article");card.className="dating-person";
+ const avatar=document.createElement("div");avatar.className="dating-avatar";avatar.textContent=(p.nickname||"U").trim().slice(0,1).toUpperCase();
+ const details=document.createElement("div");details.className="dating-person-details";
+ const name=document.createElement("strong");name.textContent=(p.nickname||"Member")+" · "+String(p.dating.age);
+ const meta=document.createElement("div");meta.className="muted";meta.textContent=[p.dating.city,p.dating.lookingFor].filter(Boolean).join(" · ");
+ const bio=document.createElement("p");bio.textContent=p.dating.bio||"Looking to make a meaningful connection.";
+ details.append(name,meta,bio);card.append(avatar,details);
+ const action=document.createElement("button");action.className="secondary small";action.textContent="VIEW PROFILE";
+ action.addEventListener("click",()=>{go("friends");$("searchName").value=p.username||"";searchUser()});
+ card.append(action);return card;
+}
+async function loadDatingDirectory(){
+ const out=$("datingDirectory");if(!out)return;out.replaceChildren();
+ if(!user){out.textContent="Sign in to explore the dating directory.";return}
+ out.textContent="Finding members who opted in…";
+ try{
+  const snap=await get(path("datingDirectory"));
+  const rows=Object.entries(snap.val()||{}).filter(([uid,p])=>uid!==user.uid&&p&&p.active===true&&Number(p.age)>=18);
+  out.replaceChildren();
+  if(!rows.length){out.textContent="No opted-in profiles are available yet. Invite friends to join when they're ready.";return}
+  rows.sort((a,b)=>(b[1].updatedAt||0)-(a[1].updatedAt||0));
+  rows.slice(0,60).forEach(([uid,d])=>out.append(renderDatingCard(uid,{nickname:d.nickname,username:d.username,dating:d})));
+ }catch(e){out.textContent="The dating directory could not load. Add the datingDirectory rules shown with this file so signed-in members can read opt-in cards and only edit their own card."}
+}
+function fillDatingSettings(){
+ if(!profile)return;
+ const d=profile.dating||{};
+ $("datingOptIn").checked=d.active===true;
+ $("datingAge").value=d.age||"";
+ $("datingLooking").value=d.lookingFor||"Long-term relationship";
+ $("datingBio").value=d.bio||"";
+ $("datingCity").value=d.city||"";
+}
+$("saveDating")?.addEventListener("click",async()=>{
+ if(!user||!profile)return notify("Sign in first to save dating preferences.");
+ const active=$("datingOptIn").checked,age=Number($("datingAge").value);
+ if(active&&(!Number.isInteger(age)||age<18||age>99))return say("datingStatus","You must enter an age from 18 to 99 to opt in.");
+ const d={active,age:active?age:null,lookingFor:$("datingLooking").value,bio:clean($("datingBio").value).slice(0,300),city:clean($("datingCity").value).slice(0,60),updatedAt:Date.now()};
+ try{profile.dating=d;await update(profilePath(user.uid),{dating:d});
+  await set(path("datingDirectory",user.uid),active?{active:true,age:d.age,lookingFor:d.lookingFor,bio:d.bio,city:d.city,nickname:profile.nickname,username:profile.username,updatedAt:d.updatedAt}:null);
+  say("datingStatus",active?"Your dating profile is now visible to opted-in members.":"Your dating profile is hidden.");loadDatingDirectory()}
+ catch(e){say("datingStatus","Could not save: "+friendlyError(e))}
+});
+$("refreshDating")?.addEventListener("click",loadDatingDirectory);
+document.querySelectorAll('[data-page="dating"]').forEach(b=>b.addEventListener("click",()=>{fillDatingSettings();loadDatingDirectory()}));
 
 /* Initial unauthenticated view */
 page("welcome");
